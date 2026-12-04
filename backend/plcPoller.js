@@ -379,6 +379,13 @@ function startPollWorker() {
 let prevComplete = 0;
 let prevReject = 0;
 let operationRunning = false;
+// รอบนับยอดผลิตวิ่งทุก 1 วินาที → ข้อความเตือนเดิมซ้ำๆ ให้พิมพ์ครั้งเดียว จนกว่าข้อความจะเปลี่ยนหรือกลับมาปกติ
+let lastOperationWarning = null;
+function warnOperation(msg) {
+  if (lastOperationWarning === msg) return;
+  console.error(msg);
+  lastOperationWarning = msg;
+}
 
 async function runOperationTime() {
   if (!state.isPlcConnected || operationRunning) return;
@@ -411,7 +418,11 @@ async function getOpertionTime() {
       plc_complete == null ||
       plc_reject == null
     ) {
-      console.error("❌ PLC Address is missing");
+      // ค่าจาก Device (แดชบอร์ด) ไม่เกี่ยวกับส่วนนี้ จึงยังมาปกติ — ส่วนที่หยุดคือการนับยอดผลิต / OEE
+      warnOperation(
+        `❌ PLC Address is missing: ไม่พบที่อยู่ PLC ของสินค้าในบริษัท id ${POLLER_COMPANY_ID} ` +
+        '→ ไม่นับยอดผลิต / OEE (ตั้ง POLLER_COMPANY_ID ใน .env ให้ตรงบริษัทที่มีสินค้า และตั้งที่อยู่ PLC ทั้ง 4 ช่องในหน้าตั้งค่า)'
+      );
       return;
     }
 
@@ -440,16 +451,17 @@ async function getOpertionTime() {
     const productId = parseInt(runningValue, 10);
     
     if (isNaN(productId)) {
-      console.error("❌ Invalid product ID from PLC:", runningValue);
+      warnOperation(`❌ Invalid product ID from PLC: ${plc_active} = ${runningValue} (ต้องเป็นเลข id สินค้า) → ไม่นับยอดผลิต / OEE`);
       return;
     }
 
     const product = await repo.findById(productId);
     
     if (!product) {
-      console.error("❌ Product not found with ID:", productId);
+      warnOperation(`❌ Product not found with ID: ${productId} (ค่าจาก ${plc_active}) ต้องตรงกับ id สินค้าในระบบ → ไม่นับยอดผลิต / OEE`);
       return;
     }
+    lastOperationWarning = null; // กลับมานับได้ปกติ → ถ้าเสียอีกให้แจ้งใหม่
 
     // =========================
     // 3. Store values to product log buffer (like device log)
