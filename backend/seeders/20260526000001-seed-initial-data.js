@@ -1,5 +1,6 @@
 'use strict';
 const bcrypt = require('bcryptjs');
+const seedPassword = require('../config/seedPassword');
 
 module.exports = {
   async up(queryInterface) {
@@ -70,7 +71,7 @@ module.exports = {
     // ─── 3. Super Admin User ───────────────────────
     await queryInterface.bulkInsert('users', [{
       email: 'superadmin@example.com',
-      password_hash: bcrypt.hashSync('SuperAdmin123!', 10),
+      password_hash: bcrypt.hashSync(seedPassword('SEED_SUPERADMIN_PASSWORD', 'SuperAdmin123!'), 10),
       role: 'super_admin',
       role_id: null,
       company_id: companyId,

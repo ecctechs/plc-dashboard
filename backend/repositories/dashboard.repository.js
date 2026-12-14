@@ -62,8 +62,9 @@ exports.findByUserAndAddress = (userId, addressId) => {
   return DashboardCard.findOne({ where: { user_id: userId, address_id: addressId } });
 };
 
-exports.getNextPosition = async (userId) => {
-  const max = await DashboardCard.max('position', { where: { user_id: userId } });
+// ลำดับการ์ดนับร่วมทั้งบริษัท
+exports.getNextPosition = async (companyId) => {
+  const max = await DashboardCard.max('position', { where: { company_id: companyId, is_active: true } });
   return (max ?? 0) + 1;
 };
 
@@ -80,11 +81,11 @@ exports.softDelete = (id) => DashboardCard.update({ is_active: false }, { where:
 // Hard delete
 exports.hardDelete = (id) => DashboardCard.destroy({ where: { id } });
 
-// Reindex all active cards for a user (consecutive 1, 2, 3, ...)
-exports.reindexAll = async (userId) => {
+// เรียงลำดับการ์ดที่ใช้งานอยู่ของทั้งบริษัทใหม่ (1, 2, 3, ...) — เดิมเรียงเฉพาะของผู้ใช้คนเดียว
+exports.reindexAll = async (companyId) => {
   const cards = await DashboardCard.findAll({
-    where: { user_id: userId, is_active: true },
-    order: [['position', 'ASC']],
+    where: { company_id: companyId, is_active: true },
+    order: [['position', 'ASC'], ['id', 'ASC']],
     attributes: ['id']
   });
 

@@ -83,8 +83,10 @@ export default {
   inject: ['locale'],
   data() {
     return {
-      email: 'superadmin@example.com',
-      password: 'SuperAdmin123!',
+      // กรอกบัญชีทดสอบให้เฉพาะตอนพัฒนา (npm run dev) — เดิมกรอกให้ในเว็บจริงด้วย
+      // ใครเปิดหน้า Login ก็เห็นรหัส super admin เริ่มต้น (KNOWN_ISSUES S5); build จริงตัดค่านี้ทิ้ง
+      email: import.meta.env.DEV ? 'superadmin@example.com' : '',
+      password: import.meta.env.DEV ? 'SuperAdmin123!' : '',
       showPassword: false,
       isLoading: false,
       errorMessage: '',

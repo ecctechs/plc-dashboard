@@ -1,7 +1,7 @@
 <template>
   <div 
     class="status-lamp"
-    :class="{ 'is-on': isOn, 'is-clicking': isClicking }"
+    :class="{ 'is-on': isOn, 'is-clicking': isClicking, 'is-static': !interactive }"
     :style="lampStyle"
     @click="toggleLamp"
   >
@@ -55,6 +55,11 @@ export default {
     name: {
       type: String,
       default: ''
+    },
+    // false = แสดงสถานะอย่างเดียว: ไม่ตอบสนองการกด และไม่แสดงเคอร์เซอร์มือ
+    interactive: {
+      type: Boolean,
+      default: true
     }
   },
   emits: ['toggle'],
@@ -85,6 +90,7 @@ export default {
   },
   methods: {
     toggleLamp() {
+      if (!this.interactive) return
       // กดรัวระหว่าง 300ms → ไม่ส่งซ้ำ
       if (this.isClicking) return
       this.isClicking = true
@@ -104,6 +110,10 @@ export default {
   z-index: 10;
   cursor: pointer;
   user-select: none;
+}
+
+.status-lamp.is-static {
+  cursor: default;
 }
 
 .lamp-outer {

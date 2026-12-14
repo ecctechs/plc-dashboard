@@ -65,7 +65,7 @@ exports.createCard = async (userId, payload, companyId) => {
   const exists = await dashboardRepo.findByUserAndAddress(userId, address_id);
   if (exists) throw { status: 409, message: 'การ์ดนี้มีอยู่แล้ว' };
 
-  const nextPos = await dashboardRepo.getNextPosition(userId);
+  const nextPos = await dashboardRepo.getNextPosition(companyId);
 
   return await dashboardRepo.create({
     user_id: userId,
@@ -83,8 +83,8 @@ exports.deleteCard = async (cardId, companyId) => {
   await dashboardRepo.softDelete(cardId);
 };
 
-exports.reindexAll = async (userId) => {
-  return await dashboardRepo.reindexAll(userId);
+exports.reindexAll = async (companyId) => {
+  return await dashboardRepo.reindexAll(companyId);
 };
 
 exports.updateCard = async (cardId, userId, payload, companyId) => {

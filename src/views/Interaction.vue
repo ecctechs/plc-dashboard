@@ -40,6 +40,8 @@
 
         <!-- Dynamic Elements -->
         <template v-for="element in visibleElements" :key="element.id">
+          <!-- ไฟสถานะแสดงผลอย่างเดียว — เดิมผูก @toggle แบบที่ไม่เคยเรียกฟังก์ชันจริง กดแล้วจึงไม่มีอะไรเกิดขึ้น
+               (ถ้าจะให้กดสั่ง PLC ได้ ต้องยืนยันกับผู้ใช้ก่อน เพราะเป็นการสั่งเครื่องจักรจริง) -->
           <StatusLamp
             v-if="element.element_type === 'status_lamp'"
             :x_percent="parseFloat(element.x_percent)"
@@ -50,7 +52,7 @@
             :isOn="getValue(element.address_id) !== 0"
             :name="element.name"
             :addressId="element.address_id"
-            @toggle="canControlElement(element) ? (newValue) => handleLampToggle(element, newValue) : undefined"
+            :interactive="false"
           />
 
           <NumberDisplay
@@ -163,6 +165,8 @@ export default {
     userRole: { type: String, default: '' },
     allowedRoomIds: { type: Array, default: null },
     canControlRoom: { type: Function, default: null },
+    // สิทธิ์ 'edit' ตามบทบาท (App ส่งมา) — null = ไม่ได้ส่ง ใช้เฉพาะ role เหมือนเดิม
+    canEdit: { type: Boolean, default: null },
   },
   data() {
     return {
@@ -189,7 +193,8 @@ export default {
   },
   computed: {
     canAddElement() {
-      return ['super_admin', 'admin'].includes(this.userRole)
+      // backend ตรวจสิทธิ์ 'edit' ของบทบาทด้วย (เดิมเช็กแค่ role → admin ที่บทบาทไม่มี edit เห็นปุ่มแต่บันทึกไม่ได้)
+      return ['super_admin', 'admin'].includes(this.userRole) && this.canEdit !== false
     },
     containerStyle() {
       if (!this.layoutData) return {}

@@ -135,6 +135,7 @@
         :user-role="currentUser.role"
         :allowed-room-ids="allowedRoomIds"
         :can-control-room="canControlRoom"
+        :can-edit="canEdit"
       />
 
       <AlarmHistory
@@ -230,13 +231,13 @@ export default {
       if (this.userRooms.length === 0) return null
       return this.userRooms.map(r => r.id)
     },
+    // backend ให้ผ่านทุกสิทธิ์เฉพาะ super_admin — admin ใช้สิทธิ์ตามบทบาทเหมือนคนอื่น
+    // (เดิมหน้าเว็บให้ admin ผ่านเสมอ → บทบาท admin ที่ถูกตัดสิทธิ์ยังเห็นปุ่ม แต่กดแล้วโดนปฏิเสธ)
     canExport() {
-      if (['super_admin', 'admin'].includes(this.currentUser.role)) return true
-      return this.currentUser.permissions?.scope_permissions?.export === true
+      return this.hasScope('export')
     },
     canEdit() {
-      if (['super_admin', 'admin'].includes(this.currentUser.role)) return true
-      return this.currentUser.permissions?.scope_permissions?.edit === true
+      return this.hasScope('edit')
     }
   },
 
@@ -249,6 +250,7 @@ export default {
 
   async mounted() {
     document.addEventListener('click', this.handleClickOutside);
+    document.addEventListener('visibilitychange', this.handleVisibilityChange);
     // ยังไม่ login → แสดงหน้า Login อย่างเดียว ไม่ต้อง poll
     if (!this.isAuthenticated) return;
     await this.loadDevices();
@@ -259,6 +261,7 @@ export default {
     this.stopPolling();
     this.stopAllAuto();
     document.removeEventListener('click', this.handleClickOutside);
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange);
   },
 
   watch: {
@@ -284,8 +287,13 @@ export default {
   methods: {
     startPolling() {
       if (!this.pollTimer && this.isAuthenticated) {
-        this.pollTimer = setInterval(() => this.loadDevices(), 2000);
+        // แท็บถูกซ่อน (ย่อหน้าต่าง / เปิดแท็บอื่น) → ไม่ต้องดึงข้อมูลทุก 2 วินาที ลดภาระ server (KNOWN_ISSUES P2)
+        this.pollTimer = setInterval(() => { if (!document.hidden) this.loadDevices(); }, 2000);
       }
+    },
+    // กลับมาเปิดแท็บ → ดึงค่าล่าสุดทันที ไม่ต้องรอรอบถัดไป
+    handleVisibilityChange() {
+      if (!document.hidden && this.pollTimer) this.loadDevices();
     },
     stopPolling() {
       if (this.pollTimer) {
@@ -399,8 +407,14 @@ export default {
       }
     },
 
+    hasScope(name) {
+      if (this.currentUser.role === 'super_admin') return true
+      return this.currentUser.permissions?.scope_permissions?.[name] === true
+    },
     canControlRoom(roomId) {
-      if (['super_admin', 'admin'].includes(this.currentUser.role)) return true
+      if (this.currentUser.role === 'super_admin') return true
+      // admin เข้าถึงทุกห้อง แต่สั่งงานได้เฉพาะเมื่อบทบาทมีสิทธิ์ 'control' (backend ตรวจแบบเดียวกัน)
+      if (this.currentUser.role === 'admin') return this.hasScope('control')
       const entry = this.userRooms.find(r => r.id === roomId || r.id === null)
       return entry?.scope === 'control'
     },

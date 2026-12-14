@@ -1,4 +1,5 @@
 const plcService = require('../plcPoller');
+const writeLog = require('../services/plcWriteLog.service');
 
 // GET /api/plc/status
 exports.status = async (req, res) => {
@@ -35,7 +36,14 @@ exports.write = async (req, res) => {
       return res.status(400).json({ message: 'กรุณาระบุค่าที่จะส่ง' });
     }
 
-    await plcService.writeSingleAddress(address, Number(value));
+    try {
+      await plcService.writeSingleAddress(address, Number(value));
+    } catch (err) {
+      // บันทึกประวัติทั้งสั่งสำเร็จและไม่สำเร็จ — การสั่งงานและคำตอบยังเหมือนเดิมทุกอย่าง
+      await writeLog.record({ companyId: req.companyId, user: req.user, address, value: Number(value), success: false, error: err.message });
+      throw err;
+    }
+    await writeLog.record({ companyId: req.companyId, user: req.user, address, value: Number(value), success: true });
     res.json({ success: true, address, value });
   } catch (err) {
     console.error('PLC WRITE ERROR:', err.message);

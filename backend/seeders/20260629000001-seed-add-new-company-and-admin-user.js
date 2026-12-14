@@ -1,5 +1,6 @@
 'use strict';
 const bcrypt = require('bcryptjs');
+const seedPassword = require('../config/seedPassword');
 
 // =============================================================================
 // SEEDER: เพิ่ม Company ใหม่พร้อม Admin User
@@ -24,7 +25,8 @@ const CONFIG = {
   },
   adminUser: {
     email: 'admin@companyc.com',  // ← เปลี่ยน email (ต้องไม่ซ้ำกับที่มีอยู่)
-    password: 'Admin123!',        // ← เปลี่ยน password (ขั้นต่ำ 8 ตัว)
+    // ตั้ง SEED_ADMIN_PASSWORD ใน .env (production บังคับ) — dev ไม่ตั้งใช้รหัสเริ่มต้น
+    get password() { return seedPassword('SEED_ADMIN_PASSWORD', 'Admin123!'); },
   },
   workingHours: {
     weekday: { start: '09:00', end: '18:00' },   // ← เวลาเข้า-ออก จันทร์-ศุกร์
@@ -169,7 +171,7 @@ module.exports = {
     console.log(`✓ สร้าง Working Time (จันทร์-ศุกร์ ${weekday.start}-${weekday.end})`);
 
     console.log(`\n✅ เสร็จสมบูรณ์ — Company "${CONFIG.company.name}" พร้อมใช้งาน`);
-    console.log(`   Login: ${CONFIG.adminUser.email} / ${CONFIG.adminUser.password}`);
+    console.log(`   Login: ${CONFIG.adminUser.email} (รหัสผ่านตาม SEED_ADMIN_PASSWORD)`);
   },
 
   // ─── undo: ลบข้อมูลที่สร้างโดย seeder นี้ทั้งหมด ──────────────────────────

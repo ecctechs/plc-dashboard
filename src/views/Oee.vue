@@ -633,18 +633,26 @@ export default {
   async mounted() {
     await this.loadSnapshot()
     await this.loadLatestLog()
-    this.pollTimer = setInterval(() => this.loadSnapshot(), 5000)
-    this.plcPollTimer = setInterval(() => this.loadLatestLog(), 2000)
-    this.hourlyPollTimer = setInterval(() => this.loadHourlySnapshot(), 60000)
+    // แท็บถูกซ่อน → ข้ามรอบ (การคำนวณ OEE ทุก 5 วินาทีเขียนฐานข้อมูลด้วย) แล้วโหลดใหม่ทันทีเมื่อกลับมาเปิด (KNOWN_ISSUES P2)
+    this.pollTimer = setInterval(() => { if (!document.hidden) this.loadSnapshot() }, 5000)
+    this.plcPollTimer = setInterval(() => { if (!document.hidden) this.loadLatestLog() }, 2000)
+    this.hourlyPollTimer = setInterval(() => { if (!document.hidden) this.loadHourlySnapshot() }, 60000)
+    document.addEventListener('visibilitychange', this.handleVisibilityChange)
   },
 
   beforeUnmount() {
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange)
     clearInterval(this.pollTimer)
     clearInterval(this.plcPollTimer)
     clearInterval(this.hourlyPollTimer)
   },
 
   methods: {
+    handleVisibilityChange() {
+      if (document.hidden) return
+      this.loadSnapshot()
+      this.loadLatestLog()
+    },
     async loadSnapshot() {
       const now = new Date()
       const date = now.toISOString().split('T')[0]

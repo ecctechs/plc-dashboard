@@ -31,14 +31,16 @@ exports.createCard = async (req, res) => {
 
     let finalPosition;
 
+    // ลำดับการ์ดใช้ร่วมทั้งบริษัท (หน้าแดชบอร์ดแสดงการ์ดทั้งบริษัท) — เดิมนับ/เลื่อนเฉพาะการ์ดของคนที่เพิ่ม
+    // ทำให้หลายคนในบริษัทเดียวกันได้ตำแหน่งชนกัน (KNOWN_ISSUES C7)
     if (position !== undefined && position !== null) {
       await DashboardCard.update(
         { position: sequelize.literal('position + 1') },
-        { where: { user_id: userId, position: { [sequelize.Sequelize.Op.gte]: position } } }
+        { where: { company_id: req.companyId, is_active: true, position: { [sequelize.Sequelize.Op.gte]: position } } }
       );
       finalPosition = position;
     } else {
-      finalPosition = await DashboardCard.count({ where: { user_id: userId, is_active: true } }) + 1;
+      finalPosition = await DashboardCard.count({ where: { company_id: req.companyId, is_active: true } }) + 1;
     }
 
     const card = await DashboardCard.create({
@@ -61,10 +63,9 @@ exports.createCard = async (req, res) => {
 exports.deleteCard = async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.user.id;
 
     await dashboardService.deleteCard(id, req.companyId);
-    await dashboardService.reindexAll(userId);
+    await dashboardService.reindexAll(req.companyId);
 
     res.json({ success: true, message: 'ลบการ์ดสำเร็จ' });
   } catch (err) {
@@ -95,7 +96,7 @@ exports.updateCard = async (req, res) => {
       position
     }, req.companyId);
 
-    await dashboardService.reindexAll(userId);
+    await dashboardService.reindexAll(req.companyId);
 
     res.json({ success: true, data: card });
   } catch (err) {

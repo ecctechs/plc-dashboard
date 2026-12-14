@@ -7,7 +7,7 @@ import { showAlert } from '../../utils/swalHelper';
 vi.mock('../../components/interaction/StatusLamp.vue', () => ({
   default: {
     name: 'StatusLamp',
-    props: ['x_percent', 'y_percent', 'size', 'bgColor', 'inactiveColor', 'isOn', 'name', 'addressId'],
+    props: ['x_percent', 'y_percent', 'size', 'bgColor', 'inactiveColor', 'isOn', 'name', 'addressId', 'interactive'],
     emits: ['toggle'],
     // click on root div emits 'toggle' — used by template-propagation tests
     template: '<div class="status-lamp-stub" @click="$emit(\'toggle\', true)"></div>',
@@ -168,6 +168,12 @@ describe('computed: canAddElement', () => {
   });
   it('is false for empty string role', () => {
     expect(mountComp({ userRole: '' }).vm.canAddElement).toBe(false);
+  });
+  it('admin ที่บทบาทไม่มีสิทธิ์ edit → ไม่เห็นปุ่ม (backend ปฏิเสธอยู่แล้ว)', () => {
+    expect(mountComp({ userRole: 'admin', canEdit: false }).vm.canAddElement).toBe(false);
+  });
+  it('admin ที่บทบาทมีสิทธิ์ edit → เห็นปุ่ม', () => {
+    expect(mountComp({ userRole: 'admin', canEdit: true }).vm.canAddElement).toBe(true);
   });
 });
 
@@ -976,26 +982,18 @@ describe('template rendering', () => {
     expect(layoutOption.text()).toBe('7');
   });
 
-  it('StatusLamp @toggle: canControlElement=true — arrow fn (line 53) invoked via VNode handler chain', async () => {
+  it('StatusLamp แสดงผลอย่างเดียว: ส่ง interactive=false และไม่ผูก @toggle (admin กดก็ไม่สั่ง PLC)', async () => {
     const layout = makeLayout({ elements: [makeElement('status_lamp', { address_id: 1 })] });
     setupFetch(DEFAULT_LAYOUTS, layout);
     const device = makeDevice({ address_id: 1, plc_address: 'D1' });
     const wrapper = mountComp({ devices: [device], userRole: 'admin', isSimulate: true });
     await flushPromises();
-    // Vue 3 template compiler wraps inline ternary expressions as ($event) => expr.
-    // So vnode.props.onToggle = ($event) => (canControlElement(el) ? arrowFn : undefined)
-    // Calling onToggle(evt) evaluates the ternary and RETURNS the arrow function (not calls it).
-    // We must call the returned arrow function to cover line 53.
     const lamp = wrapper.findComponent({ name: 'StatusLamp' });
-    const onToggle = lamp.vm.$.vnode.props?.onToggle;
-    expect(typeof onToggle).toBe('function');
-    // Step 1: evaluate the ternary — returns the arrow fn (canControlElement=true with admin role)
-    const arrowFn = onToggle(true);
-    expect(typeof arrowFn).toBe('function');
-    // Step 2: call the arrow fn → executes line 53: handleLampToggle(element, true)
-    await arrowFn(true);
+    expect(lamp.props('interactive')).toBe(false);
+    expect(lamp.vm.$.vnode.props?.onToggle).toBeUndefined();
+    lamp.vm.$emit('toggle', true);
     await flushPromises();
-    expect(wrapper.vm.plcValues[1]).toBe(1);
+    expect(wrapper.vm.plcValues[1]).toBe(0);
   });
 
   it('StatusLamp @toggle: canControlElement=false sets undefined handler (no call)', async () => {

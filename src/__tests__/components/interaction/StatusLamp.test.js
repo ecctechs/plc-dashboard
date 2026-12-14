@@ -190,3 +190,12 @@ describe("StatusLamp > rapid click regression", () => {
     expect(wrapper.emitted("toggle")).toHaveLength(2);
   });
 });
+
+describe("StatusLamp > interactive=false (แสดงผลอย่างเดียว)", () => {
+  it("กดแล้วไม่ส่ง toggle และไม่แสดงเคอร์เซอร์มือ", async () => {
+    const wrapper = mount(StatusLamp, { props: { x_percent: 10, y_percent: 10, interactive: false } });
+    await wrapper.find(".status-lamp").trigger("click");
+    expect(wrapper.emitted("toggle")).toBeUndefined();
+    expect(wrapper.find(".status-lamp").classes()).toContain("is-static");
+  });
+});
