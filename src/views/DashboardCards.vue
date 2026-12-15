@@ -445,6 +445,7 @@ export default {
 
 /* ชื่ออุปกรณ์ */
 .card-device-name {
+  padding: 0 0.6rem; /* เว้นข้างไว้ ไม่ให้ชื่อยาวชนไฟสถานะมุมขวาบน */
   font-size: 0.95rem;
   margin-bottom: 0.2rem;
   color: #1a3a5c;
