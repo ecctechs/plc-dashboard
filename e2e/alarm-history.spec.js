@@ -105,8 +105,8 @@ test.describe("Alarm History — Table Data", () => {
   });
 
   test("should display TRIGGER and RECOVERY badges", async ({ page }) => {
-    await expect(page.locator("span.badge", { hasText: "TRIGGER" }).first()).toBeVisible();
-    await expect(page.locator("span.badge", { hasText: "RECOVERY" }).first()).toBeVisible();
+    await expect(page.locator("span.badge", { hasText: /TRIGGER|เกิดแจ้งเตือน/ }).first()).toBeVisible();
+    await expect(page.locator("span.badge", { hasText: /RECOVERY|กลับสู่ปกติ/ }).first()).toBeVisible();
   });
 
   test("should display alarm names", async ({ page }) => {

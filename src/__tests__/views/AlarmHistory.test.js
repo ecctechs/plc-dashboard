@@ -512,6 +512,18 @@ describe('AlarmHistory', () => {
       expect(wrapper.vm.top5[0].count).toBeGreaterThanOrEqual(1);
     });
 
+    it("pairs event_type 'RECOVER' (ค่าที่ backend บันทึกจริง)", async () => {
+      const history = [
+        makeTrigger({ id: 1, address_id: 10, alarm_rule_id: 1, created_at: '2024-01-15T10:00:00.000Z' }),
+        makeRecover({ id: 2, event_type: 'RECOVER', address_id: 10, alarm_rule_id: 1, created_at: '2024-01-15T10:30:00.000Z' }),
+      ];
+      setupFetch({ historyPayload: history });
+      const wrapper = mountView();
+      await flushPromises();
+      expect(wrapper.vm.downtimeSummary.total_downtime_sec).toBe(1800);
+      expect(Number(wrapper.vm.downtimeSummary.avg_mttr)).toBe(30);
+    });
+
     it('sort picks earliest RECOVER when multiple exist for same trigger (covers line 487)', async () => {
       const history = [
         makeTrigger({ id: 1, address_id: 10, alarm_rule_id: 1, created_at: '2024-01-15T10:00:00.000Z' }),
@@ -830,10 +842,10 @@ describe('AlarmHistory', () => {
       await flushPromises();
     });
 
-    it('shows bi-search icon when not loading', async () => {
+    it('shows search icon when not loading', async () => {
       const wrapper = mountView();
       await flushPromises();
-      expect(wrapper.find('button.btn-primary .bi-search').exists()).toBe(true);
+      expect(wrapper.find('button.btn-primary .fa-search').exists()).toBe(true);
     });
 
     it('shows summary section when history has items', async () => {
@@ -888,7 +900,7 @@ describe('AlarmHistory', () => {
       setupFetch({ historyPayload: [] });
       const wrapper = mountView();
       await flushPromises();
-      expect(wrapper.find('.bi-database-exclamation').exists()).toBe(true);
+      expect(wrapper.find('.fa-database').exists()).toBe(true);
     });
 
     it('shows data rows when filteredHistory has items', async () => {

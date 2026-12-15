@@ -254,5 +254,22 @@
   "thursday": "Thursday",
   "friday": "Friday",
   "saturday": "Saturday",
-  "sunday": "Sunday"
+  "sunday": "Sunday",
+  "Working": "Working",
+  "Stopped": "Stopped",
+  "More Info": "More Info",
+  "Hide Info": "Hide Info",
+  "Chart": "Chart",
+  "Device Name": "Device Name",
+  "Alarm Name": "Alarm Name",
+  "Search device name": "Search device name",
+  "Duration": "Duration",
+  "Average repair time (MTTR)": "Average repair time (MTTR)",
+  "items": "items",
+  "First page": "First page",
+  "Previous page": "Previous page",
+  "Next page": "Next page",
+  "Last page": "Last page",
+  "TRIGGER": "TRIGGER",
+  "RECOVERY": "RECOVERY"
 }

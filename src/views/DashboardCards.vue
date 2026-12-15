@@ -1,7 +1,7 @@
 <template>
   <div class="container-fluid mt-4">
     
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-5 g-4">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 g-3">
       <div v-for="addr in addresses" :key="addr.address_id" class="col">
 
         <div class="card shadow-sm p-4 text-center position-relative custom-card h-100 d-flex flex-column custom-card-height">
@@ -32,32 +32,33 @@
           <div class="mb-2">
             <h4 
               class="fw-bold mb-0 text-uppercase card-device-name"
-              :style="{ paddingTop: editMode ? '20px' : '0', transition: 'padding-top 0.3s ease' }"
+              :style="{ paddingTop: editMode ? '24px' : '0', transition: 'padding-top 0.3s ease' }"
             >{{ addr.device?.name || addr.device_name || '-' }}</h4>
-            <div class="card-label small mb-3 text-uppercase">{{ (addr.label || '').toUpperCase() }}</div>
+            <div class="card-label text-uppercase">{{ (addr.label || '').toUpperCase() }}</div>
           </div>
 
-          <div class="flex-grow-1 d-flex flex-column justify-content-center my-4">
+          <div class="card-reading flex-grow-1 d-flex flex-column justify-content-center">
             
             <div v-if="addr.display_type === 'onoff'" class="w-100">
               <div class="onoff-circle mx-auto mb-2" :class="addr.last_value !== 0 ? 'on' : 'off'">
                 <span class="onoff-inner-text">{{ addr.last_value !== 0 ? "ON" : "OFF" }}</span>
               </div>
+              <div class="card-unit">{{ addr.last_value !== 0 ? locale.t('Working') : locale.t('Stopped') }}</div>
             </div>
 
             <div v-else-if="addr.display_type === 'number' || addr.display_type === 'level'" class="w-100 py-3">
               <div class="display-value fw-bold" :class="getValueColor(addr)">
                 {{ getDisplayValue(addr) }}
               </div>
-              <div v-if="addr.numberConfig?.unit" class="card-unit fw-bold">{{ addr.numberConfig.unit }}</div>
+              <div v-if="addr.numberConfig?.unit" class="card-unit">{{ addr.numberConfig.unit }}</div>
             </div>
 
             <div v-else-if="addr.display_type === 'number_gauge'" class="w-100">
               <div class="gauge-container mx-auto">
                 <canvas :id="'gauge-' + addr.address_id"></canvas>
               </div>
-              <div class="fw-bold mt-2 fs-4" :class="getValueColor(addr)">
-                {{ getDisplayValue(addr) }} {{ addr.numberConfig?.unit }}
+              <div class="gauge-value fw-bold" :class="getValueColor(addr)">
+                {{ getDisplayValue(addr) }} <span class="gauge-unit">{{ addr.numberConfig?.unit }}</span>
               </div>
             </div>
           </div>
@@ -71,12 +72,12 @@
                     :class="expandedCards[addr.card_id] ? 'btn-more-active' : 'btn-more'"
                     @click="expandedCards[addr.card_id] = !expandedCards[addr.card_id]"
                   >
-                    {{ expandedCards[addr.card_id] ? 'Hide Info' : 'More Info' }}
+                    {{ expandedCards[addr.card_id] ? locale.t('Hide Info') : locale.t('More Info') }}
                   </button>
                 </div>
                 <div class="col-6">
                   <button class="btn btn-chart btn-custom w-100" @click="openChart(addr)">
-                    Chart
+                    {{ locale.t('Chart') }}
                   </button>
                 </div>
               </div>
@@ -148,7 +149,7 @@
       <div class="modal-content border-0 shadow-lg">
         <div class="modal-header modal-header-custom">
           <h5 class="modal-title fw-bold modal-title-custom">
-            <i class="bi bi-graph-up me-2 modal-icon-custom"></i>Chart : {{ selectedAddress?.label }}
+            <i class="fas fa-chart-line me-2 modal-icon-custom"></i>{{ locale.t('Chart') }} : {{ selectedAddress?.label }}
           </h5>
           <button class="btn-close" @click="closeChart"></button>
         </div>
@@ -310,7 +311,8 @@ export default {
             const max = configMax > min ? configMax : min + 1;
             const unitLabel = addr.numberConfig?.unit || ''; 
 
-            const highlights = this.getGaugeHighlights(addr);
+            // แถบพื้นฟ้าอ่อนตลอดหน้าปัด แล้ววาดโซน Alarm ทับ → เห็นชัดว่าช่วงไหนปกติ / ผิดปกติ
+            const highlights = [{ from: min, to: max, color: '#d6e6f7' }, ...this.getGaugeHighlights(addr)];
 
             try {
               this.gauges[addr.address_id] = new RadialGauge({
@@ -329,7 +331,7 @@ export default {
                 borderShadowWidth: 0,
                 borders: false,
                 highlights: highlights, 
-                highlightsWidth: 10,
+                highlightsWidth: 12,
                 needleType: "arrow",
                 needleWidth: 4,
                 needleCircleSize: 7,
@@ -338,8 +340,8 @@ export default {
                 colorNeedle: "#2a7ad4",         /* เข็ม → ฟ้ากรม */
                 colorNeedleEnd: "#2a7ad4",
                 colorNeedleCircleOuter: "#2a7ad4",
-                colorMajorTicks: "#2a7ad4",     /* ขีดหลัก → ฟ้ากรม */
-                colorMinorTicks: "#7aaad4",     /* ขีดรอง → ฟ้าอ่อน */
+                colorMajorTicks: "#5a7a99",     /* ขีดหลัก → เทาฟ้า ให้เข็มและโซน Alarm เด่นกว่า */
+                colorMinorTicks: "#b8d0e8",     /* ขีดรอง → ฟ้าอ่อน */
                 colorTitle: "#1a3a5c",
                 colorUnits: "#5a7a99",
                 valueBox: false, 
@@ -431,7 +433,7 @@ export default {
    CARD
    ============================================================ */
 .custom-card-height {
-  min-height: 380px;
+  min-height: 340px;
   height: 100%;
   padding: 1rem !important;
   display: flex;
@@ -445,115 +447,114 @@ export default {
 
 /* ชื่ออุปกรณ์ */
 .card-device-name {
-  padding: 0 0.6rem; /* เว้นข้างไว้ ไม่ให้ชื่อยาวชนไฟสถานะมุมขวาบน */
-  font-size: 0.95rem;
+  padding: 0 1rem; /* เว้นข้างไว้ ไม่ให้ชื่อยาวชนไฟสถานะมุมขวาบน */
+  font-size: 1rem;
   margin-bottom: 0.2rem;
   color: #1a3a5c;
 }
 
+/* tooltip ของไฟสถานะชิดขวา — การ์ดคอลัมน์ขวาสุดจะได้ไม่ดันหน้าจอให้ล้น */
+.status-tooltip {
+  left: auto;
+  right: -4px;
+  transform: none;
+}
+
+.status-tooltip::after {
+  left: auto;
+  right: 6px;
+  transform: none;
+}
+
 /* label ใต้ชื่อ */
 .card-label {
-  color: #7a9ab8;
+  font-size: 0.85rem;
+  color: #5a7a99;
 }
 
 /* unit ใต้ตัวเลข */
 .card-unit {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
   color: #5a7a99;
 }
 
 /* ============================================================
-   STATUS DOT
+   ค่าที่อ่านได้ — ปกติสีกรม ผิดปกติส้ม/แดง จะได้เห็นตัวที่มีปัญหาทันที
    ============================================================ */
-/* .status-dot-wrapper {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 5;
+.card-reading {
+  margin: 0.75rem 0;
 }
 
-.status-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
+.card-reading .text-success { color: #1a3a5c !important; }
+.card-reading .text-warning { color: #b35c00 !important; } /* เหลืองบนพื้นขาวอ่านไม่ออก */
+.card-reading .text-danger  { color: #c93838 !important; }
 
-.status-dot.online  { background-color: #38c9a0; }
-.status-dot.offline { background-color: #e05a5a; }
-
-.status-tooltip {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: 14px;
-  background: #fff;
-  background: #fff;
-  border: 0.5px solid #d0e4f7;
-  border-radius: 6px;
-  font-size: 0.7rem;
-  padding: 2px 8px;
-  white-space: nowrap;
-  color: #1a3a5c;
-  z-index: 20;
-}
-
-.status-dot-wrapper:hover .status-tooltip {
-  display: block;
-} */
-
-/* ============================================================
-   ON / OFF CIRCLE  — teal glow (ON) / red glow (OFF)
-   ============================================================ */
+/* ON / OFF */
 .onoff-circle {
-  width: 80px;
-  height: 80px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .onoff-circle.on {
-  background: radial-gradient(circle, #b6f0e0 0%, #5dd8b8 55%, #2cb89a 100%);
-  box-shadow: 0 0 24px rgba(56, 201, 160, 0.50);
+  background: #128a5c;
+  color: #ffffff;
+  box-shadow: 0 0 0 6px #e5f5ee;
 }
 
 .onoff-circle.off {
-  background: radial-gradient(circle, #ffd6d6 0%, #f09090 55%, #d05a5a 100%);
-  box-shadow: 0 0 24px rgba(220, 80, 80, 0.35);
+  background: #e3eaf2;
+  color: #3f5f80;
+  box-shadow: 0 0 0 6px #f3f7fb;
 }
 
 .onoff-inner-text {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 600;
-  color: #fff;
   letter-spacing: 1px;
 }
 
-/* ============================================================
-   NUMBER / LEVEL VALUE
-   ============================================================ */
+.onoff-circle + .card-unit { margin-top: 0.9rem; }
+
+/* NUMBER / LEVEL */
 .display-value {
-  font-size: 2.2rem !important;
+  font-size: 2.75rem !important;
   line-height: 1.1;
-  color: #1a3a5c;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
 }
 
-/* ============================================================
-   GAUGE
-   ============================================================ */
+/* GAUGE */
 .gauge-container {
-  transform: scale(0.8);
-  transform-origin: center;
-  margin: -15px 0;
+  width: 180px;
+  height: 150px; /* ตัดที่ว่างใต้หน้าปัด ให้ตัวเลขอยู่ชิดเกจ */
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.gauge-value {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.gauge-unit {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #5a7a99;
 }
 
 /* ============================================================
    BUTTONS
    ============================================================ */
 .btn-custom {
-  padding: 0.25rem 0.5rem !important;
-  font-size: 0.75rem !important;
+  padding: 0.4rem 0.5rem !important;
+  font-size: 0.85rem !important;
   border-radius: 8px !important;
 }
 
@@ -602,7 +603,7 @@ export default {
 .info-panel {
   margin-top: auto;
   padding: 0.5rem !important;
-  font-size: 0.7rem !important;
+  font-size: 0.8rem !important;
   background-color: #eaf3fb !important;
   border: 0.5px solid #d0e4f7;
   border-radius: 8px;

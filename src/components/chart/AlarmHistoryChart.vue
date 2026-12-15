@@ -2,7 +2,7 @@
   <div class="card shadow-sm border-0 mb-4">
     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
       <h5 class="mb-0 fw-bold">
-        <i class="bi bi-graph-up-arrow me-2 text-primary"></i>{{ locale.t('Alarm History Trend') }}
+        <i class="fas fa-chart-line me-2 text-primary"></i>{{ locale.t('Alarm History Trend') }}
       </h5>
       <div class="btn-group btn-group-sm">
         <button
@@ -19,7 +19,7 @@
         <p class="mt-2 mb-0">{{ locale.t('Loading...') }}</p>
       </div>
       <div v-else-if="!chartData.length" class="text-center py-5 text-muted">
-        <i class="bi bi-bar-chart fs-1 opacity-25"></i>
+        <i class="fas fa-chart-column fs-1 opacity-25"></i>
         <p class="mt-2">{{ locale.t('No data') }}</p>
       </div>
       <vue-apex-charts
