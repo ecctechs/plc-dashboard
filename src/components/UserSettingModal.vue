@@ -28,7 +28,7 @@
         <div v-show="activeTab === 'list'" class="us-card-body">
           <div class="table-responsive rounded-3 border">
             <table class="table table-hover align-middle mb-0">
-              <thead class="table-blue">
+              <thead class="table-dark">
                 <tr>
                   <th class="ps-3 py-3">{{ locale.t('Email') }}</th>
                   <th class="py-3">{{ locale.t('Role') }}</th>

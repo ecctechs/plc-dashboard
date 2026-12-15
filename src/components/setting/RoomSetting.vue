@@ -13,7 +13,7 @@
       <!-- Room Table -->
       <div class="table-responsive rounded-3 border shadow-sm">
         <table class="table table-hover align-middle mb-0">
-           <thead class="table-blue">
+           <thead class="table-dark">
             <tr>
               <th class="ps-3 py-3">{{ locale.t('Room') }} Name</th>
               <th class="py-3 text-center" style="width: 150px;">{{ locale.t('Actions') }}</th>

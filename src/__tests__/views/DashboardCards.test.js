@@ -448,13 +448,13 @@ describe('updateGauges()', () => {
     expect(mockUpdate).not.toHaveBeenCalled();
   });
 
-  it('updates gauge with default blue color when text-success', () => {
+  it('updates gauge with default green color when text-success', () => {
     const wrapper = mountComp();
     const fakeGauge = { update: vi.fn(), value: 0 };
     wrapper.vm.gauges[1] = fakeGauge;
     wrapper.vm.updateGauges();
     expect(fakeGauge.update).toHaveBeenCalledWith(
-      expect.objectContaining({ colorNeedle: '#2a7ad4' })
+      expect.objectContaining({ colorNeedle: '#28a745' }) // branch UI เก่า: เข็มสีเขียว
     );
   });
 

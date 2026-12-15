@@ -1,10 +1,10 @@
 <template>
   <div class="container-fluid mt-4">
-    <div>
+    <div class="page-header-line mb-4">
       <h3 class="page-title">
         <i class="bi bi-gear-wide-connected page-title-icon me-2"></i>{{ locale.t('System Settings') }}
       </h3>
-      <p class="page-title-subtitle mb-4">{{ locale.t('Manage PLC system settings') }}</p>
+      <p class="page-title-subtitle mb-0">{{ locale.t('Manage PLC system settings') }}</p>
     </div>
 
     <!-- Section 1: Type + Room (70% + 30%) -->

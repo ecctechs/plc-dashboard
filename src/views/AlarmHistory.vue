@@ -139,7 +139,7 @@
     </div>
     <div class="table-responsive rounded-3 border shadow-sm">
       <table class="table table-hover align-middle mb-0">
-         <thead class="table-blue">
+         <thead class="table-dark">
           <tr>
             <th class="ps-3 py-3 border-0">{{ locale.t('Device') }} Name</th>
             <th class="py-3 border-0">{{ locale.t('Alarm') }} Name</th>
@@ -274,7 +274,7 @@
     <div v-if="showChart" class="modal fade show d-block modal-backdrop-custom" tabindex="-1">
       <div class="modal-dialog modal-xl modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg">
-          <div class="modal-header modal-header-custom">
+          <div class="modal-header modal-header-custom modal-header-light">
             <h5 class="modal-title modal-title-custom fw-bold">
               <i class="bi bi-graph-up modal-icon-custom me-2"></i>กราฟประวัติเหตุการณ์: {{ selectedDevice?.label }}
             </h5>

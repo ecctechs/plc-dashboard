@@ -1,93 +1,10 @@
 /* ===== Import Shared Styles ===== */
 @import './assets/shared-styles.css';
 
-/* ===== Table Styles - Minimalist Blue-White Theme ===== */
-/* Fixed layout prevents column width shifts on language/content change */
+/* ===== Table Styles for Language Toggle ===== */
 .table {
   table-layout: fixed;
   width: 100%;
-  margin-bottom: 0;
-  border: 1.5px solid var(--dash-card-border);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-/* Blue header - override Bootstrap dark/light themes */
-.table thead.table-blue {
-  --bs-table-bg: var(--dash-accent);
-  --bs-table-accent-bg: transparent;
-  --bs-table-border-color: rgba(255,255,255,0.15);
-  background-color: var(--dash-accent) !important;
-  color: #ffffff !important;
-}
-
-.table thead.table-blue tr,
-.table thead.table-blue th {
-  background-color: var(--dash-accent) !important;
-  color: #ffffff !important;
-  border-color: rgba(255,255,255,0.15) !important;
-  box-shadow: none !important;
-}
-
-/* Header cell styling - compact and minimal */
-.table thead.table-blue th {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  border: none;
-  border-right: 1px solid rgba(255,255,255,0.15) !important;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  padding: 0.65rem 0.75rem;
-  vertical-align: middle;
-  background-color: var(--dash-accent) !important;
-}
-
-/* No right border on last header cell */
-.table thead.table-blue th:last-child {
-  border-right: none !important;
-}
-
-/* Body rows - clean hover effect */
-.table tbody tr {
-  vertical-align: middle;
-  transition: background-color 0.12s ease;
-}
-
-/* Hover uses light blue background from theme */
-.table tbody tr:hover {
-  background-color: var(--dash-page-bg) !important;
-}
-
-/* Body cells - consistent sizing for language stability */
-.table tbody td {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding: 0.65rem 0.75rem;
-  border-color: var(--dash-card-border);
-  vertical-align: middle;
-  font-size: 0.875rem;
-}
-
-/* Table responsive wrapper - maintain border radius */
-.table-responsive {
-  overflow-x: auto;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-/* Ensure borders don't cause layout shift */
-.table {
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-/* Minimalist row border (optional - can be commented out for super minimal) */
-.table tbody tr:not(:last-child) td {
-  border-bottom: 1px solid var(--dash-card-border);
 }
 
 .table thead th {
@@ -112,23 +29,21 @@
 body {
   font-family: 'Prompt', sans-serif;
   font-weight: 400;
-  background-color: #eaf3fb; /* โทนฟ้าอ่อน — ปรับจาก default */
+  /* background-color: rgb(79, 78, 78); */
 }
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Prompt', sans-serif;
   font-weight: 600;
-  color: #1a3a5c; /* สีกรม */
 }
 
 /* Small / muted text */
 .text-muted {
   font-weight: 300;
-  color: #7a9ab8 !important; /* ฟ้าเทาอ่อน */
 }
 
-/* Button (global base) */
+/* Button */
 .btn {
   font-family: 'Prompt', sans-serif;
   font-weight: 500;
@@ -138,66 +53,6 @@ h1, h2, h3, h4, h5, h6 {
 .form-control,
 .form-select {
   font-family: 'Prompt', sans-serif;
-}
-
-/* ===== Dashboard Color Tokens ===== */
-/*
-  ใช้ CSS custom properties เพื่อให้ปรับสีทั้งระบบจากที่เดียว
-  นำไปใช้ใน component ได้ด้วย var(--dash-*)
-*/
-:root {
-  --dash-page-bg:          #eaf3fb;
-  --dash-card-bg:          #f0f6ff;
-  --dash-card-border:      #d0e4f7;
-  --dash-card-shadow:      0 2px 8px rgba(100, 160, 220, 0.10);
-
-  --dash-text-primary:     #1a3a5c;
-  --dash-text-secondary:   #5a7a99;
-  --dash-text-muted:       #7a9ab8;
-
-  --dash-btn-chart-bg:     #c5e0f5;
-  --dash-btn-chart-border: #8bbfe0;
-  --dash-btn-chart-text:   #1a4a72;
-
-  --dash-btn-more-bg:      #ffffff;
-  --dash-btn-more-border:  #b8d0e8;
-  --dash-btn-more-text:    #4a6a8a;
-
-  --dash-accent:           #2a7ad4;   /* ฟ้ากรม — ปุ่มหลัก, เข็ม gauge, badge */
-
-  --dash-dot-online:       #38c9a0;
-  --dash-dot-offline:      #e05a5a;
-
-  --dash-on-glow:          rgba(56, 201, 160, 0.50);
-  --dash-off-glow:         rgba(220, 80, 80, 0.35);
-
-  --dash-info-bg:          #eaf3fb;
-  --dash-info-border:      #d0e4f7;
-}
-
-/* ===== Bootstrap Override — primary color ===== */
-/*
-  ถ้าใช้ Bootstrap 5 และต้องการให้ btn-primary / text-primary
-  ใช้สีฟ้ากรมของ theme นี้แทน Bootstrap default
-*/
-.text-primary  { color: var(--dash-accent) !important; }
-.bg-primary    { background-color: var(--dash-accent) !important; }
-.btn-primary   { background-color: var(--dash-accent) !important; border-color: var(--dash-accent) !important; }
-.btn-primary:hover { background-color: #1a60b0 !important; border-color: #1a60b0 !important; }
-
-/* ===== Form Select / Control (global override) ===== */
-.form-select,
-.form-control {
-  background-color: #ffffff;
-  border: 0.5px solid var(--dash-card-border);
-  border-radius: 8px;
-  color: var(--dash-text-primary);
-}
-
-.form-select:focus,
-.form-control:focus {
-  border-color: #8bbfe0;
-  box-shadow: 0 0 0 3px rgba(42, 122, 212, 0.12);
 }
 
 /* ===== Responsive Utilities ===== */

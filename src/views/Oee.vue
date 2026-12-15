@@ -22,7 +22,7 @@
     <!-- MAIN OEE SCORE -->
     <div class="row mb-4">
       <div class="col-12">
-        <div class="card border-0 oee-card bg-white">
+        <div class="card shadow border-0 oee-card bg-primary text-white">
           <div class="card-body text-center py-5">
             <h6 class="text-uppercase fw-bold oee-subtitle mb-3">
               {{ locale.t('Overall Equipment Effectiveness') }}
@@ -792,30 +792,31 @@ code {
   word-wrap: break-word;
 }
 
-.oee-card {
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08) !important;
-  transition: transform 0.3s ease;
-}
-
 .oee-subtitle {
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.5);
   letter-spacing: 1.5px;
-  font-size: 0.85rem;
 }
 
-.oee-value {
-  color: #1e3a8a;
-  letter-spacing: -2px;
+/* ข้อความบนการ์ดคะแนนรวมอยู่บนพื้นน้ำเงิน */
+.oee-card .text-muted,
+.oee-card .text-dark {
+  color: rgba(255, 255, 255, 0.75) !important;
 }
 
 .formula-pill {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.1);
   border-radius: 50px;
 }
 
-.text-theme-blue   { color: #3b82f6; }
-.text-theme-orange { color: #f59e0b; }
-.text-theme-green  { color: #10b981; }
+.text-theme-blue   { color: #0dcaf0; }
+.text-theme-orange { color: #ffc107; }
+.text-theme-green  { color: #75e6a4; }
+
+/* ตัวบอกสูง/ต่ำกว่าเป้า: ใช้พื้นขาวให้อ่านออกบนการ์ดน้ำเงิน */
+.target-bar-wrap .text-success,
+.target-bar-wrap .text-danger {
+  background-color: #ffffff;
+  border-radius: 50px;
+  padding: 2px 12px;
+}
 </style>
