@@ -3,7 +3,7 @@
      <div class="card-body p-4">
        <div class="d-flex justify-content-between align-items-center mb-4">
          <h5 class="fw-bold m-0">
-           <i class="bi bi-box-seam text-primary me-2"></i>{{ locale.t('Product Setting') }}
+           <i class="fas fa-box text-primary me-2"></i>{{ locale.t('Product Setting') }}
          </h5>
          <button class="btn btn-primary" @click="$emit('add')">
            <i class="fa-solid fa-plus me-1"></i> {{ locale.t('Add Product') }}
@@ -11,10 +11,10 @@
        </div>
 
        <!-- PLC Address Card -->
-       <div class="card mb-4 border-warning shadow-sm">
-         <div class="card-header bg-warning text-white">
+       <div class="card mb-4 plc-address-card shadow-sm">
+         <div class="card-header plc-address-header">
            <h6 class="mb-0 fw-bold">
-             <i class="bi bi-cpu me-2"></i>{{ locale.t('PLC Address Configuration') }}
+             <i class="fas fa-microchip me-2"></i>{{ locale.t('PLC Address Configuration') }}
            </h6>
          </div>
          <div class="card-body">

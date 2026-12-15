@@ -3,7 +3,7 @@
     <div class="card-body p-4">
       <div class="d-flex justify-content-between align-items-center mb-4">
         <h5 class="fw-bold m-0">
-          <i class="bi bi-door-open text-primary me-2"></i>{{ locale.t('Room Setting') }}
+          <i class="fas fa-door-open text-primary me-2"></i>{{ locale.t('Room Setting') }}
         </h5>
         <button class="btn btn-primary" @click="openModal()">
           <i class="fa-solid fa-plus me-1"></i> {{ locale.t('Add Room') }}
@@ -15,7 +15,7 @@
         <table class="table table-hover align-middle mb-0">
            <thead class="table-blue">
             <tr>
-              <th class="ps-3 py-3">{{ locale.t('Room') }} Name</th>
+              <th class="ps-3 py-3">{{ locale.t('Room Name') }}</th>
               <th class="py-3 text-center" style="width: 150px;">{{ locale.t('Actions') }}</th>
             </tr>
           </thead>
@@ -51,7 +51,7 @@
           </div>
           <div class="modal-body">
             <div class="mb-3">
-              <label class="form-label fw-bold">{{ locale.t('Room') }} Name</label>
+              <label class="form-label fw-bold">{{ locale.t('Room Name') }}</label>
               <input v-model="form.name" type="text" class="form-control" placeholder="e.g., Room 1" />
             </div>
           </div>

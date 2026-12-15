@@ -4,7 +4,7 @@
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
       <div>
         <h2 class="page-title fw-bold text-primary mb-1">
-          <i class="bi bi-bar-chart-line-fill me-2"></i>{{ locale.t('OEE Dashboard') }}
+          <i class="fas fa-chart-line page-title-icon me-2"></i>{{ locale.t('OEE Dashboard') }}
         </h2>
         <p class="text-muted mb-0">{{ locale.t('Overall Equipment Effectiveness Monitoring') }}</p>
       </div>

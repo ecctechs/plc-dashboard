@@ -4,7 +4,7 @@
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
       <div>
         <h3 class="page-title">
-          <i class="bi bi-clock-history page-title-icon me-2"></i>{{ locale.t('Alarm History') }}
+          <i class="fas fa-bell page-title-icon me-2"></i>{{ locale.t('Alarm History') }}
         </h3>
         <p class="page-title-subtitle mb-0">
           {{ locale.t('Show TRIGGER and RECOVERY events from PLC system') }}

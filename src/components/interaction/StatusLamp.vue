@@ -192,13 +192,13 @@ export default {
   left: 50%;
   transform: translateX(-50%);
   margin-top: 0.3em;
-  font-size: 0.45em;
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: rgba(26, 58, 92, 0.85);
+  font-size: clamp(0.6rem, 1.2vmin, 0.7rem);
+  line-height: 1.4;
   color: #fff;
   white-space: nowrap;
-  text-shadow: 
-    0 0 3px rgba(0, 0, 0, 0.8),
-    0 1px 2px rgba(0, 0, 0, 0.8);
   font-weight: 500;
-  letter-spacing: 0.5px;
 }
 </style>

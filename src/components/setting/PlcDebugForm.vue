@@ -2,7 +2,7 @@
   <div class="card shadow-sm">
     <div class="card-body p-4">
       <h5 class="fw-bold mb-4">
-        <i class="bi bi-terminal text-primary me-2"></i>PLC Debug
+        <i class="fas fa-terminal text-primary me-2"></i>PLC Debug
       </h5>
     <div class="border rounded p-3 mb-4">
     <!-- ===== One Row ===== -->

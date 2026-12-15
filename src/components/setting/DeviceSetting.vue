@@ -3,7 +3,7 @@
     <div class="card-body p-4">
       <div class="d-flex justify-content-between align-items-center mb-4">
         <h5 class="fw-bold m-0">
-          <i class="bi bi-person-badge text-primary me-2"></i>Device Setting
+          <i class="fas fa-server text-primary me-2"></i>{{ locale.t('Device Setting') }}
         </h5>
         <button class="btn btn-primary" @click="$emit('add')">
           <i class="fa-solid fa-plus me-1"></i> {{ locale.t('Add Device') }}

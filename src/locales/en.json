@@ -61,6 +61,7 @@
   "Address": "Address",
   "Label": "Label",
   "Room": "Room",
+  "Room Name": "Room Name",
   "Type": "Type",
   "Data Type": "Data Type",
   "Min": "Min",
@@ -239,5 +240,19 @@
   "You do not have permission to save this element": "You do not have permission to save this element",
   "Invalid element data. Please check the form": "Invalid element data. Please check the form",
   "Element not found. It may have been deleted": "Element not found. It may have been deleted",
-  "Failed to save element": "Failed to save element"
+  "Failed to save element": "Failed to save element",
+  "Type & Room": "Type & Room",
+  "Device Setting": "Device Setting",
+  "Employee Setting": "Employee Setting",
+  "Add Employee": "Add Employee",
+  "PLC Address (Reject)": "PLC Address (Reject)",
+  "Address for product reject signal": "Address for product reject signal",
+  "Save All Working Time Settings": "Save All Working Time Settings",
+  "monday": "Monday",
+  "tuesday": "Tuesday",
+  "wednesday": "Wednesday",
+  "thursday": "Thursday",
+  "friday": "Friday",
+  "saturday": "Saturday",
+  "sunday": "Sunday"
 }

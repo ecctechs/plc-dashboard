@@ -277,7 +277,7 @@ export default {
       }
     },
     getSegmentFillStyle(level, index) {
-      const colors = ['#00ff00', '#00ffff', '#ffff00', '#ff8800', '#ff0000', '#ff00ff']
+      const colors = ['#22c55e', '#38bdf8', '#facc15', '#fb923c', '#ef4444', '#c084fc']
       const color = colors[index % colors.length]
       
       if (this.currentLevelIndex >= index) {
@@ -346,7 +346,7 @@ export default {
   position: absolute;
   transform: translate(-50%, -50%);
   z-index: 10;
-  border: 2px solid #00ff00;
+  border: 2px solid #8bbfe0;
   border-radius: 12px;
   padding: 0.5em;
   display: flex;
@@ -355,8 +355,7 @@ export default {
   justify-content: center;
   background: rgba(0, 0, 0, 0.85);
   box-shadow: 
-    0 0 15px rgba(0, 255, 0, 0.15),
-    inset 0 0 20px rgba(0, 0, 0, 0.3);
+    0 2px 10px rgba(26, 58, 92, 0.35);
   transition: all 0.3s ease;
 }
 
@@ -365,10 +364,9 @@ export default {
 }
 
 .level-progress-bar.is-editable:hover {
-  border-color: #ffff00;
+  border-color: #2a7ad4 !important;
   box-shadow: 
-    0 0 20px rgba(255, 255, 0, 0.4),
-    inset 0 0 20px rgba(0, 0, 0, 0.3);
+    0 0 0 3px rgba(42, 122, 212, 0.45);
 }
 
 .progress-track {
@@ -423,7 +421,7 @@ export default {
 }
 
 .level-label {
-  font-family: 'Courier New', monospace;
+  font-family: 'Prompt', sans-serif;
   font-size: clamp(0.4rem, 1.2vmin, 0.6rem);
   white-space: nowrap;
   position: absolute;
@@ -431,7 +429,8 @@ export default {
 }
 
 .value-display {
-  font-family: 'Courier New', monospace;
+  text-shadow: none !important; /* ไม่เรืองแสง — ตัวเลขคมขึ้น */
+  font-family: 'Prompt', sans-serif;
   font-weight: bold;
   font-size: clamp(0.7rem, 2vmin, 1.1em);
   margin-top: 0.8em;
@@ -451,7 +450,7 @@ export default {
 }
 
 .current-level {
-  font-family: 'Courier New', monospace;
+  font-family: 'Prompt', sans-serif;
   font-size: clamp(0.5rem, 1.5vmin, 0.75rem);
   margin-top: 0.3em;
   padding: 2px 6px;
@@ -460,8 +459,8 @@ export default {
 }
 
 .bar-name {
-  font-family: 'Courier New', monospace;
-  font-size: clamp(0.5rem, 1.5vmin, 0.75rem);
+  font-family: 'Prompt', sans-serif;
+  font-size: clamp(0.65rem, 1.5vmin, 0.8rem);
   color: #fff;
   margin-top: 0.3em;
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
@@ -481,23 +480,22 @@ export default {
 
 .edit-input {
   background: rgba(0, 0, 0, 0.8);
-  border: 1px solid #00ff00;
+  border: 1px solid #8bbfe0;
   border-radius: 6px;
   padding: 0.3em 0.5em;
-  font-family: 'Courier New', monospace;
+  font-family: 'Prompt', sans-serif;
   font-weight: bold;
   font-size: clamp(0.6rem, 1.8vmin, 1rem);
   width: 4.5em;
   text-align: center;
-  color: #00ff00;
-  text-shadow: 0 0 5px #00ff00;
+  color: #ffffff;
   transition: all 0.2s ease;
 }
 
 .edit-input:focus {
   outline: none;
-  border-color: #ffff00;
-  box-shadow: 0 0 8px rgba(255, 255, 0, 0.5);
+  border-color: #2a7ad4 !important;
+  box-shadow: 0 0 0 3px rgba(42, 122, 212, 0.45);
 }
 
 .edit-input::-webkit-outer-spin-button,
@@ -511,7 +509,7 @@ export default {
 }
 
 .unit-label {
-  font-family: 'Courier New', monospace;
+  font-family: 'Prompt', sans-serif;
   font-size: clamp(0.5rem, 1.5vmin, 0.8rem);
 }
 

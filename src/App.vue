@@ -1,21 +1,22 @@
 <template>
  <Login v-if="!isAuthenticated" />
-  <div v-else class="container-fluid mt-4">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-3">
-      <ul class="nav nav-tabs mb-0">
+  <div v-else>
+    <header class="app-bar">
+      <ul class="nav nav-tabs app-nav">
         <li class="nav-item" v-for="t in visibleTabs" :key="t">
           <button
             class="nav-link text-capitalize"
             :class="{ active: tab === t }"
+            :aria-current="tab === t ? 'page' : null"
             @click="tab = t"
           >
-            {{ locale.t(tabLabels[t]) }}
+            <i :class="['fas', tabIcons[t], 'app-nav-icon']"></i>{{ locale.t(tabLabels[t]) }}
           </button>
         </li>
       </ul>
 
-      <div class="d-flex align-items-center gap-2">
-        <button class="btn btn-outline-secondary btn-sm" @click="locale.toggle()">
+      <div class="app-actions d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-lang" @click="locale.toggle()">
           <i class="fas fa-globe"></i> {{ locale.current === 'th' ? 'TH' : 'EN' }}
         </button>
 
@@ -87,13 +88,13 @@
         </transition>
       </div>
       </div>
-    </div>
+    </header>
 
     <ProfileModal v-if="showProfile" :user="currentUser" @close="showProfile = false" />
     <RoleSettingModal v-if="showRoleModal" @close="showRoleModal = false" />
     <UserSettingModal v-if="showUserModal" @close="showUserModal = false" />
 
-    <div class="tab-content">
+    <div class="tab-content container-fluid">
 
       <DashboardLayout
         v-if="tab === 'dashboard'"
@@ -176,6 +177,15 @@ export default {
       showRoleModal: false,
       showUserModal: false,
       tab: "dashboard",
+      // ไอคอนหน้าชื่อเมนู (Font Awesome)
+      tabIcons: {
+        dashboard: 'fa-gauge-high',
+        oee: 'fa-chart-line',
+        alarmhistory: 'fa-bell',
+        interaction: 'fa-sliders',
+        demo: 'fa-flask',
+        setting: 'fa-gear'
+      },
       tabLabels: {
         dashboard: 'Dashboard',
         setting: 'Setting',
@@ -440,6 +450,104 @@ export default {
 </script>
 
 <style scoped>
+/* ===== แถบเมนูด้านบน ===== */
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1030; /* ใต้ modal ของ Bootstrap (1055) */
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 64px;
+  padding: 0 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #d0e4f7;
+  box-shadow: 0 2px 8px rgba(100, 160, 220, 0.10);
+}
+
+.app-nav {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-self: stretch;
+  border-bottom: none;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.app-nav::-webkit-scrollbar { display: none; }
+
+.app-nav .nav-item { display: flex; }
+
+.app-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 3px 1rem 0; /* ชดเชยเส้นใต้ 3px ให้ตัวอักษรอยู่กลางแถบ */
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #3f5f80;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.app-nav .nav-link:hover {
+  background: #f0f6ff;
+  color: #1a3a5c;
+}
+
+.app-nav .nav-link.active {
+  color: #1a60b0;
+  font-weight: 600;
+  border-bottom-color: #2a7ad4;
+}
+
+.app-nav .nav-link:focus-visible {
+  outline: 2px solid #2a7ad4;
+  outline-offset: -4px;
+}
+
+.app-nav-icon {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.app-actions { flex: none; }
+
+.btn-lang {
+  background: #ffffff;
+  border: 1px solid #b8d0e8;
+  color: #1a3a5c;
+}
+
+.btn-lang:hover {
+  background: #e8f2fb;
+  border-color: #8bbfe0;
+  color: #1a3a5c;
+}
+
+/* จอแคบ: ปุ่มภาษา/โปรไฟล์อยู่แถวบน เมนูอยู่แถวล่างและปัดซ้ายขวาได้ */
+@media (max-width: 1099px) {
+  .app-bar {
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding: 10px 1rem 0;
+  }
+
+  .app-actions { margin-left: auto; }
+
+  .app-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .app-nav .nav-link { min-height: 46px; }
+}
+
 /* Profile Trigger Button */
 .btn-profile-trigger {
   background: white;

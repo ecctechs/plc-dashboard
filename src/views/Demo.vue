@@ -3,7 +3,7 @@
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
       <div>
         <h3 class="page-title">
-            <i class="bi bi-play-circle page-title-icon me-2"></i>{{ locale.t('Demo / Simulate Mode') }}
+            <i class="fas fa-flask page-title-icon me-2"></i>{{ locale.t('Demo / Simulate Mode') }}
         </h3>
         <p class="page-title-subtitle mb-0">Test and simulate device values without PLC connection</p>
       </div>

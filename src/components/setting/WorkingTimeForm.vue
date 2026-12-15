@@ -3,7 +3,7 @@
     <div class="card-body p-4">
       <div class="mb-4">
         <h5 class="fw-bold text-dark">
-          <i class="bi bi-clock text-primary me-2"></i>{{ locale.t('Working Time') }}
+          <i class="fas fa-clock text-primary me-2"></i>{{ locale.t('Working Time') }}
         </h5>
         <p class="text-muted small">{{ locale.t('Define work and break schedules') }}</p>
       </div>
@@ -18,7 +18,7 @@
             
             <div class="d-flex justify-content-between align-items-center mb-3">
               <h6 class="text-primary mb-0 fw-bold text-capitalize">
-                {{ day.id }}
+                {{ locale.t(day.id) }}
               </h6>
               <div class="form-check form-switch">
                 <input class="form-check-input" type="checkbox" v-model="day.active" :id="'switch-' + day.id">
@@ -286,6 +286,6 @@ export default {
 /* ปรับแต่ง Input Time ให้ดูสะอาดตาขึ้น */
 input[type="time"] {
   border-radius: 8px;
-  border: 1px solid #eee;
+  border: 1px solid #d0e4f7;
 }
 </style>

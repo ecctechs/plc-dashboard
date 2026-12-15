@@ -12,7 +12,7 @@
     <div class="auth-content">
       <div class="auth-header">
         <div class="app-logo">
-          <div class="logo-inner"></div>
+          <i class="fas fa-desktop"></i>
         </div>
         <h2 class="app-title">{{ locale.t('PLC Dashboard') }} </h2>
         <p class="app-subtitle">{{ locale.t('Please sign in to continue') }}</p>
@@ -165,8 +165,9 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ffffff;
-  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+  padding: 80px 16px 32px;
+  background-color: #eaf3fb;
+  background-image: radial-gradient(#cfe1f3 1px, transparent 1px);
   background-size: 20px 20px;
   position: relative; /* สำหรับให้ปุ่ม fixed/absolute อ้างอิง */
 }
@@ -181,9 +182,9 @@ export default {
   gap: 8px;
   padding: 8px 16px;
   background: #ffffff;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid #d0e4f7;
   border-radius: 10px;
-  color: #374151;
+  color: #1a3a5c;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -193,51 +194,52 @@ export default {
 }
 
 .btn-lang-fixed:hover {
-  border-color: #0062ff;
-  color: #0062ff;
-  background: #f8faff;
+  border-color: #2a7ad4;
+  color: #2a7ad4;
+  background: #f0f6ff;
 }
 
 .auth-content {
   width: 100%;
-  max-width: 400px;
-  padding: 40px 20px;
+  max-width: 420px;
+  padding: 40px 32px 28px;
+  background: #ffffff;
+  border: 1px solid #d0e4f7;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(100, 160, 220, 0.18);
 }
 
 .auth-header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
 .app-logo {
   width: 50px;
   height: 50px;
-  background: #0062ff;
+  background: #2a7ad4;
   margin: 0 auto 20px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: rotate(-10deg);
 }
 
-.logo-inner {
-  width: 20px;
-  height: 20px;
-  border: 3px solid white;
-  border-radius: 4px;
+.app-logo i {
+  color: #ffffff;
+  font-size: 1.35rem;
 }
 
 .app-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #1a3a5c;
   margin-bottom: 8px;
 }
 
 .app-subtitle {
   font-size: 0.9rem;
-  color: #6b7280;
+  color: #5a7a99;
 }
 
 .form-field {
@@ -248,7 +250,7 @@ export default {
   display: block;
   font-size: 0.85rem;
   font-weight: 500;
-  color: #374151;
+  color: #1a3a5c;
   margin-bottom: 6px;
 }
 
@@ -261,11 +263,11 @@ export default {
 .input-control input {
   width: 100%;
   padding: 12px 16px;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid #d0e4f7;
   border-radius: 10px;
   font-size: 0.95rem;
   transition: all 0.2s;
-  background: #f9fafb;
+  background: #f7fbff;
 }
 
 .input-control .password-input {
@@ -274,9 +276,9 @@ export default {
 
 .input-control input:focus {
   outline: none;
-  border-color: #0062ff;
+  border-color: #2a7ad4;
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(0, 98, 255, 0.05);
+  box-shadow: 0 0 0 4px rgba(42, 122, 212, 0.12);
 }
 
 .input-control.error input {
@@ -302,7 +304,7 @@ export default {
 }
 
 .btn-view:hover {
-  color: #0062ff;
+  color: #2a7ad4;
 }
 
 .helper-text {
@@ -327,7 +329,7 @@ export default {
 .btn-submit {
   width: 100%;
   padding: 14px;
-  background: #1a1a1a;
+  background: #2a7ad4;
   color: white;
   border: none;
   border-radius: 10px;
@@ -342,7 +344,7 @@ export default {
 }
 
 .btn-submit:hover:not(:disabled) {
-  background: #333333;
+  background: #1a60b0;
   transform: translateY(-1px);
 }
 
@@ -352,10 +354,10 @@ export default {
 }
 
 .auth-footer {
-  margin-top: 50px;
+  margin-top: 28px;
   text-align: center;
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: #5a7a99;
 }
 
 .loader {

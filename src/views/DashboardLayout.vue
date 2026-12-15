@@ -4,7 +4,7 @@
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
       <div>
         <h3 class="page-title">
-            <i class="bi bi-clock-history page-title-icon me-2"></i>{{ locale.t('Dashboard') }}
+            <i class="fas fa-gauge-high page-title-icon me-2"></i>{{ locale.t('Dashboard') }}
         </h3>
         <p class="page-title-subtitle mb-0">{{ locale.t('Real-time device monitoring and control') }}</p>
       </div>

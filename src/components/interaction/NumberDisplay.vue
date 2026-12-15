@@ -190,15 +190,14 @@ export default {
   position: absolute;
   transform: translate(-50%, -50%);
   z-index: 10;
-  border: 2px solid #00ff00;
+  border: 2px solid #8bbfe0;
   border-radius: 12px;
   padding: 0.4em 0.6em;
   min-width: 3em;
   text-align: center;
   background: rgba(0, 0, 0, 0.85);
   box-shadow: 
-    0 0 15px rgba(0, 255, 0, 0.15),
-    inset 0 0 20px rgba(0, 0, 0, 0.3);
+    0 2px 10px rgba(26, 58, 92, 0.35);
 }
 
 .number-display.is-editable {
@@ -206,10 +205,9 @@ export default {
 }
 
 .number-display.is-editable:hover {
-  border-color: #ffff00;
+  border-color: #2a7ad4 !important;
   box-shadow: 
-    0 0 20px rgba(255, 255, 0, 0.4),
-    inset 0 0 20px rgba(0, 0, 0, 0.3);
+    0 0 0 3px rgba(42, 122, 212, 0.45);
 }
 
 .number-display.is-editing {
@@ -222,7 +220,7 @@ export default {
   align-items: center;
   justify-content: center;
   gap: 0.1em;
-  font-family: 'Courier New', monospace;
+  font-family: 'Prompt', sans-serif;
   font-weight: bold;
   white-space: nowrap;
   text-align: center;
@@ -231,9 +229,9 @@ export default {
 }
 
 .display-name {
-  font-size: clamp(0.4rem, 1.2vmin, 0.6rem);
+  font-size: clamp(0.6rem, 1.3vmin, 0.75rem);
+  font-weight: 500;
   color: #fff;
-  opacity: 0.9;
   text-align: center;
   max-width: 100%;
   overflow: hidden;
@@ -249,20 +247,23 @@ export default {
 }
 
 .display-value {
-  font-size: 1em;
+  font-size: max(1.35em, 0.9rem);
+  line-height: 1.2;
+  text-shadow: none !important; /* ไม่เรืองแสง — ตัวเลขคมขึ้น */
 }
 
 .display-unit {
-  font-size: 0.6em;
-  opacity: 0.8;
+  font-size: max(0.7em, 0.6rem);
+  text-shadow: none !important;
+  opacity: 0.9;
 }
 
 .edit-input {
   background: transparent;
-  border: 1px solid #00ff00;
+  border: 1px solid #8bbfe0;
   border-radius: 4px;
   outline: none;
-  font-family: 'Courier New', monospace;
+  font-family: 'Prompt', sans-serif;
   font-weight: bold;
   font-size: inherit;
   width: 4em;

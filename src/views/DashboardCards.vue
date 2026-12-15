@@ -322,7 +322,7 @@ export default {
                 value: parseFloat(this.getDisplayValue(addr)),
                 units: unitLabel,
                 majorTicks: this.generateTicks(min, max),
-                colorNumbers: "#4a6a8a",       /* สีตัวเลขบน gauge → ฟ้าเทา */
+                colorNumbers: "#1a3a5c",       /* สีตัวเลขบน gauge → กรมเข้ม */
                 fontNumbersSize: 22,
                 fontNumbersWeight: "bold",
                 colorPlate: "transparent", 
@@ -338,8 +338,8 @@ export default {
                 colorNeedle: "#2a7ad4",         /* เข็ม → ฟ้ากรม */
                 colorNeedleEnd: "#2a7ad4",
                 colorNeedleCircleOuter: "#2a7ad4",
-                colorMajorTicks: "#7aaad4",     /* ขีดหลัก → ฟ้าอ่อน */
-                colorMinorTicks: "#b0cce8",     /* ขีดรอง → ฟ้าจาง */
+                colorMajorTicks: "#2a7ad4",     /* ขีดหลัก → ฟ้ากรม */
+                colorMinorTicks: "#7aaad4",     /* ขีดรอง → ฟ้าอ่อน */
                 colorTitle: "#1a3a5c",
                 colorUnits: "#5a7a99",
                 valueBox: false, 

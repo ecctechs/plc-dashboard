@@ -3,19 +3,20 @@
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
       <div>
         <h3 class="page-title">
-            <i class="bi bi-diagram-3 page-title-icon me-2"></i>{{ locale.t('Interaction') }}
+            <i class="fas fa-sliders page-title-icon me-2"></i>{{ locale.t('Interaction') }}
         </h3>
-        <p class="page-title-subtitle mb-0">Interactive visualization and control of PLC devices</p>
+        <p class="page-title-subtitle mb-0">{{ locale.t('Interactive visualization and control of PLC devices') }}</p>
       </div>
       <button v-if="canAddElement" class="btn btn-primary" @click="showAddElementModal = true">
-        <i class="bi bi-plus-circle me-1"></i> {{ locale.t('Add Element') }}
+        <i class="fas fa-plus me-1"></i> {{ locale.t('Add Element') }}
       </button>
     </div>
 
-    <div class="layout-selector">
+    <div class="layout-selector layout-toolbar">
         <label for="layout-select">{{ locale.t('Select Layout') }}:</label>
         <select 
           id="layout-select" 
+          class="form-select"
           v-model="selectedLayoutId" 
           @change="onLayoutChange"
         >
@@ -527,4 +528,37 @@ export default {
 <style scoped>
 /* Component-specific styles only */
 /* Note: Shared styles are imported from src/assets/shared-styles.css */
+.layout-toolbar {
+  background: #ffffff;
+  border: 1px solid #d0e4f7;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.layout-toolbar label {
+  color: #1a3a5c;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.layout-toolbar select {
+  width: auto;
+  min-width: 260px;
+  max-width: 100%;
+  padding-right: 2.25rem;
+  border-color: #b8d0e8;
+  color: #1a3a5c;
+}
+
+.machine-background {
+  border: 1px solid #d0e4f7;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(100, 160, 220, 0.18);
+}
+
+@media (max-width: 576px) {
+  .layout-toolbar { flex-wrap: wrap; }
+  .layout-toolbar select { width: 100%; min-width: 0; }
+}
 </style>
