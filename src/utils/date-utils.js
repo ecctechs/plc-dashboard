@@ -34,14 +34,3 @@ export const formatISO = (date) => {
   const pad = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
-
-/**
- * บวก 7 ชั่วโมงเข้า timestamp เพื่อแสดงผลเป็น UTC+7 บน Chart
- * ใช้เฉพาะตอน render — ไม่กระทบ logic การ deduplication (lastFetchTime)
- */
-export const toUTC7 = (date) => {
-  const d = toValidDate(date);
-  // วันที่ไม่ถูกต้อง → Invalid Date (เดิมได้ปี 1970 เพราะ null = 0)
-  if (!d) return new Date(NaN);
-  return new Date(d.getTime() + 7 * 60 * 60 * 1000);
-};

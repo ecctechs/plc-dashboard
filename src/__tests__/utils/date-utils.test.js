@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatThaiYear, formatISO, toUTC7 } from "../../utils/date-utils";
+import { formatThaiYear, formatISO } from "../../utils/date-utils";
 
 // ═══════════════════════════════════════════════════════════
 // formatThaiYear
@@ -143,40 +143,6 @@ describe("formatISO", () => {
   });
 });
 
-// ═══════════════════════════════════════════════════════════
-// toUTC7
-// ═══════════════════════════════════════════════════════════
-describe("toUTC7", () => {
-  it("บวกเวลา 7 ชั่วโมงเข้า Date object (UTC baseline)", () => {
-    const input = new Date("2024-01-01T00:00:00Z");
-    expect(toUTC7(input).getTime()).toBe(input.getTime() + 7 * 3600 * 1000);
-  });
-
-  it("บวกเวลา 7 ชั่วโมงเข้า string ISO", () => {
-    const input = "2024-06-15T10:00:00Z";
-    const expected = new Date(input).getTime() + 7 * 3600 * 1000;
-    expect(toUTC7(input).getTime()).toBe(expected);
-  });
-
-  it("คืน Date object เสมอ", () => {
-    const result = toUTC7(new Date("2024-01-01T12:00:00Z"));
-    expect(result).toBeInstanceOf(Date);
-  });
-
-  it("ส่ง timestamp (number) ได้", () => {
-    const ts = Date.UTC(2024, 0, 1, 0, 0, 0);
-    expect(toUTC7(ts).getTime()).toBe(ts + 7 * 3600 * 1000);
-  });
-
-  it("ข้ามวัน: 2024-01-01T20:00:00Z → Jan 2 03:00 UTC", () => {
-    const input = new Date("2024-01-01T20:00:00Z");
-    const result = toUTC7(input);
-    expect(result.getUTCHours()).toBe(3);
-    expect(result.getUTCDate()).toBe(2);
-  });
-});
-
-
 // ─── Regression 11/11/69 ───────────────────────────────────────
 describe("invalid date regression", () => {
   it("formatThaiYear วันที่ผิด → ''", () => {
@@ -186,10 +152,5 @@ describe("invalid date regression", () => {
   it("formatISO วันที่ผิด → null", () => {
     expect(formatISO("not-a-date")).toBeNull();
     expect(formatISO(new Date("invalid"))).toBeNull();
-  });
-
-  it("toUTC7 null / วันที่ผิด → Invalid Date ไม่ใช่ปี 1970", () => {
-    expect(Number.isNaN(toUTC7(null).getTime())).toBe(true);
-    expect(Number.isNaN(toUTC7("x").getTime())).toBe(true);
   });
 });

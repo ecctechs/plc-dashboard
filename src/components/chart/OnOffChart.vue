@@ -98,7 +98,6 @@ import Chart from 'chart.js/auto'
 import 'chartjs-adapter-date-fns'
 import annotationPlugin from 'chartjs-plugin-annotation'
 import { showConfirm } from '../../utils/swalHelper'
-import { toUTC7 } from '../../utils/date-utils'
 
 Chart.register(annotationPlugin)
 
@@ -345,7 +344,7 @@ export default {
         data: {
           datasets: [{
             data: data.map(d => ({
-              x: toUTC7(d.x),
+              x: new Date(d.x),
               y: d.y,
               isAlarm: d.is_alarm
             })),
