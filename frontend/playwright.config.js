@@ -20,7 +20,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev:web",
+    command: "npm run dev",
     // e2e mock API ด้วย page.route — เรียก backend ตรงแบบเดิม ไม่ผ่าน Vite proxy
     env: { VITE_API_BASE_URL: "http://localhost:3001" },
     url: "http://localhost:5173",

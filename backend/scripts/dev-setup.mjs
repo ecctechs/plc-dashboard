@@ -4,8 +4,10 @@ import { existsSync, copyFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { execSync } from "node:child_process";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const backendDir = path.resolve("backend");
+// สคริปต์อยู่ที่ backend/scripts → โฟลเดอร์ backend คือแม่ของโฟลเดอร์นี้
+const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const envFile = path.join(backendDir, ".env.development");
 const exampleFile = path.join(backendDir, ".env.example");
 
@@ -46,5 +48,5 @@ try {
   process.exit(1);
 }
 
-execSync("npm --prefix backend run migrate:dev", { stdio: "inherit" });
+execSync("npm run migrate:dev", { cwd: backendDir, stdio: "inherit" });
 console.log("✓ migrate เสร็จ — ถ้าเป็น DB ใหม่ให้รัน npm run seed:dev ต่อ แล้ว npm run dev");

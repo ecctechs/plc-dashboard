@@ -1,4 +1,6 @@
 {
+  "name": "plc-backend",
+  "private": true,
   "devDependencies": {
     "cross-env": "^10.1.0",
     "nodemon": "^3.1.11",
