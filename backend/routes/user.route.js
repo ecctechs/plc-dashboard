@@ -7,7 +7,6 @@ const authMiddleware = require('../middleware/auth.middleware');
 
 router.post(
   '/',
-  authMiddleware.authenticate,
   authMiddleware.authorizeRoles('super_admin'),
   userController.createUser
 );
