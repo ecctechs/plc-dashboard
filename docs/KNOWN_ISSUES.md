@@ -33,7 +33,7 @@
 | P5 | ข้อความ buffer overflow คำนวณจำนวนผิด | fixed 18/11/69 |
 
 ## Maintainability
-- Dead code / deps: `src/views/Register.vue` (ไม่ถูกใช้), `src/im` (ไฟล์ว่าง), `backend/poll.js`, deps `axios`, `nodes7`, `modbus-serial`
+- ~~Dead code / deps: `src/views/Register.vue`, `src/im`, `backend/poll.js`, deps `axios`, `nodes7`, `modbus-serial`~~ — ลบแล้ว 18/12/69 (branch `restructure`)
 - Frontend ให้ role `admin` full access แต่ backend bypass เฉพาะ `super_admin` — fixed 14/12/69: หน้าเว็บใช้สิทธิ์ตามบทบาทเหมือน backend (`App.vue` `hasScope`)
 - Error format ไม่สม่ำเสมอ (`throw {status, message}` vs `new Error`)
 - ไม่มี CI / deployment script ใน repo
