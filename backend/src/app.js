@@ -47,7 +47,7 @@ app.use('/api/plc', perm.checkTab('demo'), require('../routes/plc.route'));
 app.use('/api/interaction', perm.checkTab('interaction'), require('../routes/interactionLayout.route'));
 
 // 4d — Dashboard / OEE / Alarm History tabs
-app.use('/api/dashboard', perm.checkTab('dashboard'), require('../routes/dashboard.routes'));
+app.use('/api/dashboard', perm.checkTab('dashboard'), require('../routes/dashboard.route'));
 app.use('/api/oee',       perm.checkTab('oee'),       require('../routes/oee.route'));
 
 module.exports = app;

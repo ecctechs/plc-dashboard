@@ -3,7 +3,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const userService = require('../services/user.service');
-const userRepo = require('../repositories/user.repository');
+const userRepo = require('../repositories/user.repo');
 
 const { JWT_SECRET, JWT_EXPIRES_IN } = require('../config/jwt');
 

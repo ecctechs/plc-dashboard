@@ -1,8 +1,8 @@
 'use strict';
 
-const { DeviceAlarmRule, DeviceAlarmState, DeviceAlarmEvent, sequelize } = require('../../models');
+const { DeviceAlarmRule, DeviceAlarmState, DeviceAlarmEvent, sequelize } = require('../models');
 const { sendAlarmEmail } = require('./email.service');
-const { logEvent: logDowntimeEvent } = require('../../services/downtimeLog.service');
+const { logEvent: logDowntimeEvent } = require('./downtimeLog.service');
 
 // Evaluate alarm condition against current value
 function evaluateCondition(value, rule) {

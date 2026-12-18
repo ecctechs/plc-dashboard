@@ -1,6 +1,6 @@
 const deviceTypeRepo = require('../repositories/deviceType.repo');
 const deviceRepo = require('../repositories/device.repo');
-const dashboardRepo = require('../repositories/dashboard.repository');
+const dashboardRepo = require('../repositories/dashboard.repo');
 
 exports.getAll = async (companyId) => {
   return await deviceTypeRepo.findAll(companyId);

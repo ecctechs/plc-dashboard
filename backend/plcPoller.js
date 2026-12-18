@@ -3,7 +3,7 @@
 const net = require('net');
 const Modbus = require('jsmodbus');
 const { DeviceAddress, DeviceNumberConfig, DeviceLog, Device, ProductLog } = require('./models');
-const { processAlarms } = require('./src/services/alarm.service');
+const { processAlarms } = require('./services/alarm.service');
 const service = require('./services/product.service');
 const repo = require('./repositories/product.repo');
 const { logEvent: logDowntimeEvent } = require('./services/downtimeLog.service');

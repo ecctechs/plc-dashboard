@@ -1,4 +1,4 @@
-const dashboardRepo = require('../repositories/dashboard.repository');
+const dashboardRepo = require('../repositories/dashboard.repo');
 const { verifyAddressOwnership, verifyDeviceOwnership } = require('./ownership.service');
 
 // การ์ดต้องเป็นของบริษัทที่ login อยู่ (เดิมส่ง id การ์ดของบริษัทอื่นมาก็แก้ / ลบได้)
