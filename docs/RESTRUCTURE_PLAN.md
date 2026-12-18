@@ -35,7 +35,7 @@ plc-front/
 ├─ package-lock.json     ← lock เดียวทั้ง repo (ลบ backend/package-lock.json)
 ├─ .nvmrc, .gitignore, .gitattributes
 ├─ README.md, CLAUDE.md
-├─ .github/  .vscode/
+├─ .vscode/
 ├─ docs/                 ← + api_endpoints.csv, TEST_SCENARIOS.md ย้ายมาอยู่ที่นี่
 │
 ├─ frontend/

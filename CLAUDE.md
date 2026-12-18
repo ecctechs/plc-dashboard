@@ -7,7 +7,7 @@ PLC Web Dashboard — monitoring / alarm / OEE สำหรับ PLC Mitsubishi
 - Poller PLC + cron jobs รันใน process เดียวกับ API (`backend/src/server.js`)
 
 ## เอกสาร
-- Conventions, คำสั่งรัน, tab, API helper: [.github/copilot-instructions.md](.github/copilot-instructions.md) — **อ่านก่อนแก้โค้ด**
+- Conventions, คำสั่งรัน, tab, API helper: [docs/CONVENTIONS.md](docs/CONVENTIONS.md) — **อ่านก่อนแก้โค้ด**
 - Architecture / data flow: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - ปัญหาที่รู้แล้ว + decision log: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)
 - BUG ฝั่ง UI ที่ค้าง: [docs/deleted-bug-tests.md](docs/deleted-bug-tests.md)

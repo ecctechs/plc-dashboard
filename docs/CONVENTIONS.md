@@ -45,7 +45,7 @@ const res = await fetch(`${BASE_API}/api/rooms`, { headers: authH() });
 - `BASE_API` is empty in dev → requests go to `/api` and Vite proxies them to `http://localhost:3001` (override with `API_PROXY_TARGET`).
 - In production `VITE_API_BASE_URL` (`frontend/.env.production`) is the full backend URL.
 - `authH()` returns `{}` when there is no token (never `Bearer null`).
-- Full list of endpoints used by the frontend: [api_endpoints.csv](../docs/api_endpoints.csv).
+- Full list of endpoints used by the frontend: [api_endpoints.csv](api_endpoints.csv).
 
 ## Data model
 ```
