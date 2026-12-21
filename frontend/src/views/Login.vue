@@ -67,6 +67,26 @@
         </button>
       </form>
 
+      <!-- ปุ่มเข้าสู่ระบบด่วน: เฉพาะ npm run dev และต้องตั้ง VITE_QUICK_LOGIN ใน frontend/.env.development.local -->
+      <div v-if="quickLogins.length" class="quick-login">
+        <p class="quick-login-title">{{ locale.t('Quick sign-in (dev only)') }}</p>
+        <button
+          v-for="acc in quickLogins"
+          :key="acc.email"
+          type="button"
+          class="btn-quick"
+          :disabled="isLoading"
+          @click="quickLogin(acc)"
+        >
+          <i class="fas fa-industry"></i>
+          <span class="quick-text">
+            <span class="quick-label">{{ acc.label || acc.email }}</span>
+            <span class="quick-email">{{ acc.email }}</span>
+          </span>
+          <i class="fas fa-arrow-right quick-arrow"></i>
+        </button>
+      </div>
+
       <div class="auth-footer">
         <p>Industrial Control System v2.0</p>
       </div>
@@ -76,25 +96,48 @@
 
 <script>
 import { isValidEmail } from '../utils/validators';
-import { BASE_API } from '../utils/api';
+import { BASE_API } from '../services/api';
+
+// อ่านรายการบัญชีสำหรับปุ่มเข้าสู่ระบบด่วน — JSON array ของ { label, email, password }
+// ค่าผิดรูปแบบหรือไม่ได้ตั้ง = ไม่แสดงปุ่ม
+export function parseQuickLogins(raw) {
+  if (!raw) return []
+  try {
+    const list = JSON.parse(raw)
+    return Array.isArray(list) ? list.filter(a => a && a.email && a.password) : []
+  } catch {
+    return []
+  }
+}
 
 export default {
   name: 'Login',
   inject: ['locale'],
   data() {
+    // build จริง import.meta.env.DEV = false → ไม่มีปุ่มและไม่มีรหัสผ่านติดไปใน bundle
+    const quickLogins = import.meta.env.DEV ? parseQuickLogins(import.meta.env.VITE_QUICK_LOGIN) : []
+    // กรอกบัญชี seed ให้เฉพาะตอนพัฒนา (npm run dev) — เดิมกรอกให้ในเว็บจริงด้วย
+    // ใครเปิดหน้า Login ก็เห็นรหัส super admin เริ่มต้น (KNOWN_ISSUES S5); build จริงตัดค่านี้ทิ้ง
+    // ถ้าตั้งปุ่มเข้าสู่ระบบด่วนไว้ ไม่ต้องกรอกให้ (บัญชี seed อาจไม่มีในฐานข้อมูลของเครื่องนั้น)
+    const prefill = import.meta.env.DEV && !quickLogins.length
     return {
-      // กรอกบัญชีทดสอบให้เฉพาะตอนพัฒนา (npm run dev) — เดิมกรอกให้ในเว็บจริงด้วย
-      // ใครเปิดหน้า Login ก็เห็นรหัส super admin เริ่มต้น (KNOWN_ISSUES S5); build จริงตัดค่านี้ทิ้ง
-      email: import.meta.env.DEV ? 'superadmin@example.com' : '',
-      password: import.meta.env.DEV ? 'SuperAdmin123!' : '',
+      email: prefill ? 'superadmin@example.com' : '',
+      password: prefill ? 'SuperAdmin123!' : '',
       showPassword: false,
       isLoading: false,
       errorMessage: '',
       emailError: '',
       passwordError: '',
+      quickLogins,
     }
   },
   methods: {
+    quickLogin(acc) {
+      this.email = acc.email
+      this.password = acc.password
+      this.onSubmit()
+    },
+
     validate() {
       this.emailError = ''
       this.passwordError = ''
@@ -351,6 +394,75 @@ export default {
 .btn-submit:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+.quick-login {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed #d0e4f7;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-login-title {
+  font-size: 0.8rem;
+  color: #5a7a99;
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.btn-quick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  background: #f7fbff;
+  border: 1.5px solid #d0e4f7;
+  border-radius: 10px;
+  color: #1a3a5c;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-quick:hover:not(:disabled) {
+  border-color: #2a7ad4;
+  background: #f0f6ff;
+}
+
+.btn-quick:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-quick > .fa-industry {
+  color: #2a7ad4;
+}
+
+.quick-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.quick-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.quick-email {
+  font-size: 0.75rem;
+  color: #5a7a99;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quick-arrow {
+  color: #9ca3af;
+  font-size: 0.8rem;
 }
 
 .auth-footer {

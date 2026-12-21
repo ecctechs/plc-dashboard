@@ -93,7 +93,7 @@
 </template>
 
 <script>
-import { BASE_API as baseUrl, authH } from '../../utils/api';
+import { BASE_API as baseUrl, authH } from '../../services/api';
 import Chart from 'chart.js/auto'
 import 'chartjs-adapter-date-fns'
 import annotationPlugin from 'chartjs-plugin-annotation'

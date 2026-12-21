@@ -55,7 +55,7 @@
 </template>
 
 <script>
-import { BASE_API, authH } from '../utils/api';
+import { BASE_API, authH } from '../services/api';
 import Dashboard from './DashboardCards.vue';
 import AddDashboardCard from './AddDashboardCardModal.vue';
 import { showAlert } from '../utils/swalHelper';

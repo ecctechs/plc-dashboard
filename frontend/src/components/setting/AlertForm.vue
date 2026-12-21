@@ -119,7 +119,7 @@
 
 <script>
 import { getAlarmEmailError } from '../../utils/validators';
-import { BASE_API, authH } from '../../utils/api';
+import { BASE_API, authH } from '../../services/api';
 
 export default {
   props: {

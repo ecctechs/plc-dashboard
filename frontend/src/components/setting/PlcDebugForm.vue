@@ -67,7 +67,7 @@
 </template>
 
 <script>
-import { BASE_API, authH } from '../../utils/api';
+import { BASE_API, authH } from '../../services/api';
 
 const MIN_INTERVAL = 500;
 

@@ -151,7 +151,7 @@
 </template>
 
 <script>
-import { BASE_API, authH } from './utils/api';
+import { BASE_API, authH } from './services/api';
 import DashboardLayout from "./views/DashboardLayout.vue";
 import Setting from "./views/Setting.vue";
 import Oee from "./views/Oee.vue";

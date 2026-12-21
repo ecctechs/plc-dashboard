@@ -306,7 +306,7 @@
 </template>
 
 <script>
-import { BASE_API, authH } from '../utils/api';
+import { BASE_API, authH } from '../services/api';
 import { showAlert, showConfirm } from '../utils/swalHelper';
 
 const JSON_H = { 'Content-Type': 'application/json' };

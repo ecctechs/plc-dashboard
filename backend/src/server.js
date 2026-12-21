@@ -12,10 +12,10 @@ process.env.TZ = process.env.APP_TIMEZONE || 'Asia/Bangkok';
 
 const app = require('./app');
 
-const { startPollWorker } = require('../plcPoller');
-const { startDailyOEEJob } = require('../jobs/dailyOEEJob');
-const { startHourlyOEEJob } = require('../jobs/hourlyOEEJob');
-const { startDataRetentionJob } = require('../jobs/dataRetentionJob');
+const { startPollWorker } = require('./plc/plcPoller');
+const { startDailyOEEJob } = require('./jobs/dailyOEEJob');
+const { startHourlyOEEJob } = require('./jobs/hourlyOEEJob');
+const { startDataRetentionJob } = require('./jobs/dataRetentionJob');
 
 const PORT = process.env.PORT || 3001;
 
