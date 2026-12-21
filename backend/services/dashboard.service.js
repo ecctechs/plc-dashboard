@@ -1,4 +1,4 @@
-const dashboardRepo = require('../repositories/dashboard.repository');
+const dashboardRepo = require('../repositories/dashboard.repo');
 const { verifyAddressOwnership, verifyDeviceOwnership } = require('./ownership.service');
 
 // การ์ดต้องเป็นของบริษัทที่ login อยู่ (เดิมส่ง id การ์ดของบริษัทอื่นมาก็แก้ / ลบได้)
@@ -6,6 +6,15 @@ const verifyCardOwnership = async (cardId, companyId) => {
   const card = await dashboardRepo.findById(cardId);
   if (!card || card.company_id !== companyId) throw { status: 404, message: 'ไม่พบการ์ด' };
   return card;
+};
+
+// poller อัปเดต updated_at ทุกรอบที่อ่าน (ทั้งต่อได้และหลุด) ถ้าหยุดอัปเดต = ไม่มีข้อมูลสดแล้ว
+// เช่น server เริ่มทำงานตอน PLC ปิดอยู่ → is_connected ใน DB ค้างค่าเดิมเป็น true
+const STALE_AFTER_MS = 30000;
+const isLive = (addr) => {
+  if (!addr.is_connected) return false;
+  const limit = Math.max(STALE_AFTER_MS, (addr.refresh_rate_ms || 0) * 3);
+  return Date.now() - new Date(addr.updated_at).getTime() <= limit;
 };
 
 exports.getCards = async (companyId) => {
@@ -32,7 +41,7 @@ exports.getCards = async (companyId) => {
       label: addr.label,
       plc_address: addr.plc_address,
       data_type: addr.data_type,
-      is_connected: addr.is_connected,
+      is_connected: isLive(addr),
       last_value: addr.last_value,
       refresh_rate_ms: addr.refresh_rate_ms,
       updated_at: addr.updated_at,

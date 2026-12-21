@@ -5,10 +5,10 @@
 ## ภาพรวม
 ```
 Browser (Vue SPA, tab-based)
-  │  fetch + Bearer JWT (src/utils/api.js)
+  │  fetch + Bearer JWT (frontend/src/utils/api.js)
   │  App.vue poll GET /api/dashboard/cards ทุก 2s
   ▼
-Express (backend/src/app.js)
+Express (backend/src/app.js → backend/routes/index.js)
   /api/auth (public) → authenticate → injectCompanyId → checkTab/checkScope → routes
   routes → controllers → services → repositories → Sequelize → PostgreSQL
   ▲ shared module state
@@ -20,7 +20,7 @@ plcPoller.js (start ใน server.js)
 Cron (node-cron): OEE hourly (:00), OEE daily (23:55), data retention (03:00 ถ้าตั้ง LOG_RETENTION_DAYS)
 ```
 
-## Middleware chain (`backend/src/app.js`)
+## Middleware chain (`backend/routes/index.js`)
 1. `authenticate` — ตรวจ JWT (`backend/middleware/auth.middleware.js`)
 2. `injectCompanyId` — ตั้ง `req.companyId` และเขียนทับ `req.body.company_id` (`tenant.middleware.js`)
 3. `requireTabForWrite('setting')` — GET อ่านได้ทุกคน, เขียนต้องมี tab `setting`
@@ -31,9 +31,9 @@ Cron (node-cron): OEE hourly (:00), OEE daily (23:55), data retention (03:00 ถ
 |---|---|
 | Login | `Login.vue` → `POST /api/auth/login` → JWT 8h (`id, email, role, role_id, company_id`) → localStorage `token/user/permissions` → reload |
 | Polling | `startDynamicPolling` จัดกลุ่ม address ตาม `refresh_rate_ms` → `readCoils` (bit) / `readHoldingRegisters` (word) → `applyNumberConfig` (scale, offset, decimal) |
-| Dashboard | `dashboard.repository.findAll(companyId)` join address/device/type/room/number/level/alarm → ส่งเป็น prop `dashboard` ให้ทุก view |
+| Dashboard | `dashboard.repo.findAll(companyId)` join address/device/type/room/number/level/alarm → ส่งเป็น prop `dashboard` ให้ทุก view |
 | Chart | `GET /api/devices/chart?address_id&start&end`, `/chart-by-alarm` — chart component poll เองตาม refresh rate |
-| Alarm | `src/services/alarm.service.js` `processAlarms` ทุกค่าที่อ่านได้ → `device_alarm_states`; severity error/critical → `device_alarm_events` (TRIGGER/RECOVER) + `downtime_logs`; email throttle ด้วย `repeat_interval_sec` |
+| Alarm | `backend/services/alarm.service.js` `processAlarms` ทุกค่าที่อ่านได้ → `device_alarm_states`; severity error/critical → `device_alarm_events` (TRIGGER/RECOVER) + `downtime_logs`; email throttle ด้วย `repeat_interval_sec` |
 | PLC write | `Interaction.vue` → `POST /api/plc/write` (tab `demo` + scope `control`) → `writeSingleCoil` / `writeSingleRegister` |
 | Production count | ใช้ address ของ `products[0]` ของ `POLLER_COMPANY_ID`; ค่าใน `plc_address_active` = product id; rising edge ของ complete/reject → `Product.increment` |
 | OEE | `oee.service.js`: A = (planned − downtime)/planned, P = cycle_time × output / operating, Q = good/total → `oee_daily_snapshots`, `oee_hourly_snapshots` |
@@ -62,7 +62,7 @@ Cron (node-cron): OEE hourly (:00), OEE daily (23:55), data retention (03:00 ถ
 | `DB_*` | `backend/config/config.js` (โหลด `backend/.env.<NODE_ENV>`) |
 | `PLC_HOST`, `PLC_PORT`, `POLLER_COMPANY_ID` | `plcPoller.js` |
 | `JWT_SECRET`, `JWT_EXPIRES_IN` | auth middleware/controller (**ต้องตั้งเสมอ**) |
-| `EMAIL_*` | `src/services/email.service.js` |
+| `EMAIL_*` | `backend/services/email.service.js` |
 | `CLOUDINARY_*` | `services/cloudinary.service.js` |
 | `LOG_RETENTION_DAYS` | `jobs/dataRetentionJob.js` |
-| `VITE_API_BASE_URL` | frontend (`.env.production`); ว่าง = Vite proxy `/api` → 3001 |
+| `VITE_API_BASE_URL` | frontend (`frontend/.env.production`); ว่าง = Vite proxy `/api` → 3001 |

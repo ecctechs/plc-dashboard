@@ -1,6 +1,6 @@
 'use strict';
 
-const userRepo = require('../repositories/user.repository');
+const userRepo = require('../repositories/user.repo');
 const userRoomService = require('./userRoom.service');
 const { User, UserRoom } = require('../models');
 

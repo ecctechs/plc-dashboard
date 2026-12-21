@@ -2,12 +2,12 @@
 
 PLC Web Dashboard — monitoring / alarm / OEE สำหรับ PLC Mitsubishi FX5U ผ่าน Modbus TCP
 
-- Frontend (root): Vue 3 **Options API** + Vite, ไม่มี router (สลับ tab ใน `src/App.vue`)
+- Frontend (`frontend/`): Vue 3 **Options API** + Vite, ไม่มี router (สลับ tab ใน `frontend/src/App.vue`)
 - Backend (`backend/`): Express 5 + Sequelize + PostgreSQL (CommonJS), port 3001
 - Poller PLC + cron jobs รันใน process เดียวกับ API (`backend/src/server.js`)
 
 ## เอกสาร
-- Conventions, คำสั่งรัน, tab, API helper: [.github/copilot-instructions.md](.github/copilot-instructions.md) — **อ่านก่อนแก้โค้ด**
+- Conventions, คำสั่งรัน, tab, API helper: [docs/CONVENTIONS.md](docs/CONVENTIONS.md) — **อ่านก่อนแก้โค้ด**
 - Architecture / data flow: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - ปัญหาที่รู้แล้ว + decision log: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)
 - BUG ฝั่ง UI ที่ค้าง: [docs/deleted-bug-tests.md](docs/deleted-bug-tests.md)
@@ -28,8 +28,8 @@ npm run test:e2e   # Playwright (API mock)
 - Secret ต้องมาจาก env เท่านั้น ห้าม hardcode fallback
 
 ## Conventions สรุป
-- เรียก API ผ่าน `BASE_API` / `authH()` จาก `src/utils/api.js` เท่านั้น
+- เรียก API ผ่าน `BASE_API` / `authH()` จาก `frontend/src/utils/api.js` เท่านั้น
 - ข้อความผ่าน `locale.t()` และเพิ่ม key ทั้ง `th.json` และ `en.json`
-- แจ้งผู้ใช้ด้วย `showAlert` / `showConfirm` (`src/utils/swalHelper.js`)
+- แจ้งผู้ใช้ด้วย `showAlert` / `showConfirm` (`frontend/src/utils/swalHelper.js`)
 - Comment ภาษาไทย, relative import, npm เท่านั้น
-- Backend: route → controller → service → repository
+- Backend: route → controller → service → repository; ทุก route mount ที่ `backend/routes/index.js`

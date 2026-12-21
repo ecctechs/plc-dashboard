@@ -104,7 +104,22 @@
 
 ## 🧑‍💻 Development
 
-โปรเจคนี้รวม frontend (root) และ backend (`backend/`) ไว้ใน repo เดียว ใช้ **npm** และ **Node 20.19 ขึ้นไป** (`.nvmrc`)
+โปรเจคนี้รวม frontend (`frontend/`) และ backend (`backend/`) ไว้ใน repo เดียว — root มีแค่ `package.json` ที่สั่งรันทั้งสองส่วน ใช้ **npm** และ **Node 20.19 ขึ้นไป** (`.nvmrc`)
+
+```
+plc-front/
+├─ package.json        ← สั่งรัน frontend + backend พร้อมกัน (npm install / dev / test / build)
+├─ docs/               ← เอกสาร, api_endpoints.csv (URL → ไฟล์ route → หน้าเว็บที่เรียก)
+├─ frontend/           ← Vue 3 + Vite
+│  ├─ src/             ← App.vue, views/, components/, utils/, locales/, __tests__/
+│  ├─ e2e/             ← Playwright
+│  └─ .env.development / .env.production   ← VITE_API_BASE_URL
+└─ backend/            ← Express + Sequelize (port 3001)
+   ├─ src/server.js    ← start API + PLC poller + cron
+   ├─ routes/index.js  ← ตาราง URL ทั้งหมด → routes/*.route.js → controllers → services → repositories
+   ├─ plcPoller.js     ← อ่าน PLC ผ่าน Modbus TCP
+   └─ models/ migrations/ seeders/ jobs/ middleware/ config/ scripts/
+```
 
 1. ติดตั้ง PostgreSQL และเปิดให้ทำงานที่ `127.0.0.1`
 2. `npm install` — ติดตั้ง dependencies ของทั้ง frontend และ backend
@@ -119,6 +134,7 @@
 | `npm run dev:api` | backend อย่างเดียว |
 | `npm run dev:setup` | ตรวจ env + DB แล้ว migrate |
 | `npm test` / `npm run test:e2e` | unit test / e2e |
+| `npm run build` | build หน้าเว็บ → `frontend/dist` |
 
 ตอน dev หน้าเว็บเรียก `/api/...` ผ่าน Vite proxy ไปที่ `http://localhost:3001` (เปลี่ยนได้ด้วย env `API_PROXY_TARGET`)
-ส่วน production ใช้ `VITE_API_BASE_URL` ใน `.env.production`
+ส่วน production ใช้ `VITE_API_BASE_URL` ใน `frontend/.env.production`

@@ -39,3 +39,13 @@ exports.createElement = async (req, res) => {
     res.status(400).json({ message: err.message });
   }
 };
+
+// PUT /api/interaction/elements/:id
+exports.updateElement = async (req, res) => {
+  try {
+    const element = await service.updateElement(req.params.id, req.body, req.companyId);
+    res.json(element);
+  } catch (err) {
+    res.status(err.status || 400).json({ message: err.message });
+  }
+};
