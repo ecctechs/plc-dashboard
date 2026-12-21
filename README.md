@@ -1,140 +1,69 @@
-# ⚡ PLC Web Dashboard
+# PLC Dashboard
 
-**PLC Web Dashboard** เป็นเว็บแอปพลิเคชันระดับ Industrial-grade สำหรับการ Monitoring, Simulation และ Alarm Management ของระบบ **PLC (Programmable Logic Controller)** ออกแบบมาเพื่อเพิ่มประสิทธิภาพในการเฝ้าติดตามกระบวนการผลิต พร้อมความสามารถในการจำลองสถานการณ์ (Demo Mode) โดยไม่ต้องเชื่อมต่ออุปกรณ์จริง
+เว็บสำหรับเฝ้าดูและสั่งงานเครื่องจักรผ่าน PLC (Mitsubishi FX5U / Modbus TCP) แบบ real-time
+มีแจ้งเตือน, OEE และกราฟย้อนหลัง ใช้ได้ทั้งภาษาไทยและอังกฤษ
 
----
+![หน้าแดชบอร์ด](docs/images/dashboard.png)
 
-## 🚀 ฟีเจอร์หลัก (Key Features)
+## ทำอะไรได้บ้าง
 
-* 📊 **Real-time Dashboard**: แสดงผลสถานะอุปกรณ์แบบ Card Layout รองรับข้อมูลหลายประเภท (ON/OFF, Number, Gauge, Level)
-* ⚙️ **Flexible Configuration**: ตั้งค่า Device และ PLC Address (เช่น M0, D0) ได้อย่างอิสระผ่าน UI
-* 🧪 **Demo Mode (Simulation)**: จำลองค่า Input/Output เพื่อทดสอบระบบหรือนำเสนอผลงาน
-* 🚨 **Alarm Management**: ระบบแจ้งเตือนตามเงื่อนไขที่กำหนด พร้อมหน้าประวัติ (Alarm History)
-* ⏱️ **Working Time Control**: กำหนดเวลาทำงานของระบบ (Global Rule) สำหรับการวิเคราะห์ข้อมูลอย่างแม่นยำ
-* 📈 **Data Visualization**: แสดงกราฟข้อมูลย้อนหลัง (Time-series) ด้วย Chart.js และ ApexCharts
+- **แดชบอร์ด** — การ์ดแสดงค่าจาก PLC แบบ ON/OFF, ตัวเลข, เกจ และระดับ จัดลำดับและเพิ่ม/ลบการ์ดได้เอง
+- **ควบคุม** — วางปุ่ม ไฟสถานะ และค่าต่าง ๆ ลงบนรูปเครื่องจักร กดสั่งงาน PLC ได้จากหน้าจอ
+- **OEE** — คำนวณ Availability × Performance × Quality ตามเวลาทำงานและยอดผลิต
+- **ประวัติแจ้งเตือน** — ดูและค้นหา Alarm ย้อนหลัง, กราฟแนวโน้ม, Export และแจ้งเตือนทางอีเมล
+- **ตั้งค่า** — อุปกรณ์, PLC address, ผลิตภัณฑ์, พนักงาน, ช่วงเวลาทำงาน และ PLC Debug
+- **จำลอง** — สุ่มค่าในหน้าเว็บเพื่อทดสอบหรือสาธิต โดยไม่ต้องต่อ PLC จริง
 
----
+## หน้าจอ
 
-## 🖥️ รายละเอียดเมนูและหน้าจอการใช้งาน (Module Details)
+รูปทั้งหมดแคปตอนต่อ PLC (จำลองผ่าน Modbus TCP) ขณะไลน์เดินงาน
 
-แอปพลิเคชันทำงานแบบ **Single Page Application (SPA)** ใช้ระบบ Tab-based Navigation:
+| เข้าสู่ระบบ | แดชบอร์ด — กราฟย้อนหลัง |
+| :---: | :---: |
+| ![หน้าเข้าสู่ระบบ](docs/images/login.png) | ![กราฟย้อนหลังของการ์ด](docs/images/dashboard-chart.png) |
+| **OEE** | **OEE — เวลาและยอดผลิต** |
+| ![หน้า OEE](docs/images/oee.png) | ![รายละเอียด OEE](docs/images/oee-detail.png) |
+| **ประวัติแจ้งเตือน** | **ควบคุม** |
+| ![หน้าประวัติแจ้งเตือน](docs/images/alarm-history.png) | ![หน้าควบคุม](docs/images/control.png) |
+| **จำลอง** | **ตั้งค่า — ประเภทและห้อง** |
+| ![หน้าจำลอง](docs/images/demo.png) | ![ตั้งค่าประเภทอุปกรณ์และห้อง](docs/images/setting.png) |
+| **ตั้งค่า — ผลิตภัณฑ์** | **ตั้งค่า — อุปกรณ์** |
+| ![ตั้งค่าผลิตภัณฑ์](docs/images/setting-product.png) | ![ตั้งค่าอุปกรณ์](docs/images/setting-device.png) |
+| **ตั้งค่า — พนักงาน** | **ตั้งค่า — ช่วงเวลาทำงาน** |
+| ![ตั้งค่าพนักงาน](docs/images/setting-employee.png) | ![ตั้งค่าช่วงเวลาทำงาน](docs/images/setting-time.png) |
 
+## เริ่มใช้งานบนเครื่อง
 
-### 1. 🏠 หน้า Dashboard (Main Monitor)
+ต้องมี **Node.js 20.19 ขึ้นไป** และ **PostgreSQL** ที่รันอยู่บน `127.0.0.1`
 
-<img width="1885" height="938" alt="Screenshot 2026-05-06 115609" src="https://github.com/user-attachments/assets/0f0a5607-0bd4-4bf4-aecf-34d897f48794" />
-
-ใช้สำหรับเฝ้าติดตามสถานะอุปกรณ์แบบ Real-time
-* **Card Layout**: ปรับแต่งลำดับ (Position) และเลือกประเภทการแสดงผลได้อิสระ
-* **Display Types**: 
-    * `ON/OFF`: แสดงสถานะด้วยไฟสัญญาณ (Indicator)
-    * `Number`: แสดงค่าตัวเลขพร้อมหน่วยวัด
-    * `Gauge`: แสดงค่าในรูปแบบเข็มไมล์ (Radial Gauge)
-    * `Level`: แสดงระดับสถานะตามช่วงค่าที่ตั้งไว้ (Status Bar)
-* **Quick Actions**: ปุ่มดูกราฟย้อนหลัง (Chart) และรายละเอียดเชิงลึก (More Info)
-* **Edit Mode**: สามารถเพิ่ม ลบ หรือย้ายตำแหน่งการ์ดได้ทันที
-
-### 2. 🎮 หน้า Interaction (Visual Control)
-
-<img width="1877" height="921" alt="Screenshot 2026-05-06 115756" src="https://github.com/user-attachments/assets/3b3a37d6-e3b3-4a14-bf56-b586acfde82d" />
-
-เน้นการแสดงผลแบบ Interactive บนภาพจำลองเครื่องจักร
-* **Background Layout**: เลือกภาพพื้นหลังเครื่องจักร (Machine Image) ได้เอง
-* **Interactive Elements**: วางปุ่มกด (Control Button), ไฟสถานะ (Status Lamp), หรือเกจวัด ลงบนตำแหน่งบนภาพ
-* **Manual Control**: คลิกสั่งงาน PLC (Start/Stop) หรือจำลองสถานะได้จากหน้าจอ
-
-### 3. 📊 หน้า OEE Dashboard (Productivity)
-
-<img width="1878" height="868" alt="Screenshot 2026-05-06 115707" src="https://github.com/user-attachments/assets/b07249db-93bc-4bee-959b-c14e158cdf32" />
-
-วิเคราะห์ประสิทธิภาพการผลิต (Overall Equipment Effectiveness)
-* **Analysis**: แสดงค่า Availability, Performance และ Quality
-* **Time Breakdown**: วิเคราะห์เวลาผลิต (Planned Time) และเวลาหยุดเครื่อง (Downtime)
-* **Output**: สรุปยอดผลผลิตทั้งหมด, ของดี (Good) และของเสีย (Reject)
-
-### 4. ⚙️ หน้า Setting (Configuration)
-
-<img width="1876" height="908" alt="Screenshot 2026-05-06 115630" src="https://github.com/user-attachments/assets/3adfb92d-4a63-4f61-bdc5-23ad77140b60" />
-<img width="1877" height="928" alt="Screenshot 2026-05-06 115647" src="https://github.com/user-attachments/assets/6eb9186e-96b3-44ba-860a-1bb31476eee5" />
-
-ศูนย์กลางการกำหนดค่าระบบ
-* **Device Setting**: จัดการ PLC Address (เช่น M0, D100) และ Refresh Rate
-* **Alarm Config**: ตั้งเงื่อนไขแจ้งเตือน (Thresholds) และการส่ง Email
-* **Working Time**: กำหนดเวลาทำงานและเวลาพักเพื่อใช้คำนวณ OEE
-* **PLC Debug**: เครื่องมือสำหรับทดสอบอ่านค่าจาก PLC โดยตรง
-
-### 5. 📜 หน้า Alarm History (Logs)
-
-<img width="1868" height="905" alt="Screenshot 2026-05-06 115733" src="https://github.com/user-attachments/assets/e077c578-0dda-467c-9e5c-98aa65e37737" />
-
-ตรวจสอบเหตุการณ์ผิดปกติย้อนหลัง
-* **Event Logs**: บันทึกการเกิด Alarm และการคืนสู่สภาวะปกติ (Recovery)
-* **Filter**: ค้นหาตามชื่ออุปกรณ์, โซน (Room) หรือช่วงเวลา
-* **Contextual Chart**: ย้อนดูกราฟในช่วงเวลาที่เกิดเหตุการณ์ได้ทันที
-
-### 6. 🧪 หน้า Demo / Simulation (Testing)
-<img width="1863" height="912" alt="Screenshot 2026-05-06 115721" src="https://github.com/user-attachments/assets/daecf9ef-d430-4dad-b9c0-6177626ddd9e" />
-ทดสอบระบบโดยไม่ต้องต่อ PLC จริง
-* **Manual Override**: ปรับค่า Slider หรือเปิด-ปิดสถานะเพื่อทดสอบ Logic
-* **Random Mode**: สุ่มค่าอุปกรณ์ทุกตัวเพื่อทดสอบ Stress Test ของระบบ Dashboard
-
----
-
-## 🛠 Tech Stack
-
-| Category | Technology |
-| :--- | :--- |
-| **Frontend** | Vue 3 (Options API), Vite |
-| **Styling** | Bootstrap 5 (Modern Industrial Theme) |
-| **UI Framework** | Font Awesome 6, SweetAlert2 |
-| **Charts** | Chart.js, ApexCharts, Canvas-gauges |
-| **Utilities** | Axios, Date-fns |
-
----
-
-## 🎨 UI/UX Design
-* **Theme**: Modern Industrial (โทนสี ฟ้า-กรม-ขาว)
-* **Localization**: รองรับ 2 ภาษา (ไทย / English)
-* **Responsiveness**: รองรับการแสดงผลทุกขนาดหน้าจอ (Desktop & Tablet)
-
----
-*Developed for Industrial Automation and Smart Factory Solutions.*
-
----
-
-## 🧑‍💻 Development
-
-โปรเจคนี้รวม frontend (`frontend/`) และ backend (`backend/`) ไว้ใน repo เดียว — root มีแค่ `package.json` ที่สั่งรันทั้งสองส่วน ใช้ **npm** และ **Node 20.19 ขึ้นไป** (`.nvmrc`)
-
-```
-plc-front/
-├─ package.json        ← สั่งรัน frontend + backend พร้อมกัน (npm install / dev / test / build)
-├─ docs/               ← เอกสาร, api_endpoints.csv (URL → ไฟล์ route → หน้าเว็บที่เรียก)
-├─ frontend/           ← Vue 3 + Vite
-│  ├─ src/             ← App.vue, views/, components/, utils/, locales/, __tests__/
-│  ├─ e2e/             ← Playwright
-│  └─ .env.development / .env.production   ← VITE_API_BASE_URL
-└─ backend/            ← Express + Sequelize (port 3001)
-   ├─ src/server.js    ← start API + PLC poller + cron
-   ├─ routes/index.js  ← ตาราง URL ทั้งหมด → routes/*.route.js → controllers → services → repositories
-   ├─ plcPoller.js     ← อ่าน PLC ผ่าน Modbus TCP
-   └─ models/ migrations/ seeders/ jobs/ middleware/ config/ scripts/
+```bash
+npm install          # ติดตั้งทั้ง frontend และ backend
+npm run dev:setup    # สร้าง backend/.env.development (ถ้ายังไม่มี) แล้ว migrate ฐานข้อมูล
+npm run seed:dev     # ใส่ข้อมูลตัวอย่าง (เฉพาะฐานข้อมูลใหม่)
+npm run dev          # เปิด backend :3001 และหน้าเว็บ http://localhost:5173
 ```
 
-1. ติดตั้ง PostgreSQL และเปิดให้ทำงานที่ `127.0.0.1`
-2. `npm install` — ติดตั้ง dependencies ของทั้ง frontend และ backend
-3. `npm run dev:setup` — สร้าง `backend/.env.development` จาก `.env.example` (ถ้ายังไม่มี), ตรวจการเชื่อมต่อ DB แล้ว migrate
-4. `npm run seed:dev` — ใส่ข้อมูลเริ่มต้น (เฉพาะ DB ใหม่)
-5. `npm run dev` — start backend (port 3001) แล้วตามด้วย Vite (port 5173)
+ล็อกอินด้วย `superadmin@example.com` รหัสผ่านตาม `SEED_SUPERADMIN_PASSWORD` ใน `backend/.env.development`
+ถ้ายังไม่ได้ต่อ PLC ให้เปิดหน้า **จำลอง** เพื่อดูการ์ดมีค่าเปลี่ยนไปมา
 
 | คำสั่ง | ทำอะไร |
 | :--- | :--- |
-| `npm run dev` | backend + frontend (frontend รอ backend พร้อมก่อน) |
-| `npm run dev:web` | frontend อย่างเดียว |
-| `npm run dev:api` | backend อย่างเดียว |
-| `npm run dev:setup` | ตรวจ env + DB แล้ว migrate |
-| `npm test` / `npm run test:e2e` | unit test / e2e |
-| `npm run build` | build หน้าเว็บ → `frontend/dist` |
+| `npm run dev` | เปิด backend + หน้าเว็บพร้อมกัน |
+| `npm test` | unit test (Vitest) |
+| `npm run test:e2e` | e2e test (Playwright) |
+| `npm run build` | build หน้าเว็บไปที่ `frontend/dist` |
 
-ตอน dev หน้าเว็บเรียก `/api/...` ผ่าน Vite proxy ไปที่ `http://localhost:3001` (เปลี่ยนได้ด้วย env `API_PROXY_TARGET`)
-ส่วน production ใช้ `VITE_API_BASE_URL` ใน `frontend/.env.production`
+## โครงสร้าง
+
+```
+frontend/   Vue 3 + Vite — หน้าเว็บ
+backend/    Express + Sequelize + PostgreSQL — API, ตัวอ่าน PLC (plcPoller.js) และงานตั้งเวลา
+docs/       เอกสารสำหรับนักพัฒนา
+```
+
+## เอกสารเพิ่มเติม
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — ระบบทำงานยังไง ข้อมูลไหลจาก PLC ถึงหน้าเว็บ
+- [docs/CONVENTIONS.md](docs/CONVENTIONS.md) — กติกาการเขียนโค้ด อ่านก่อนแก้
+- [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) — ปัญหาที่รู้แล้วและเหตุผลที่ตัดสินใจแบบนั้น
+- [docs/api_endpoints.csv](docs/api_endpoints.csv) — รายการ API ทั้งหมด
