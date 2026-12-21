@@ -67,6 +67,10 @@ docs/       เอกสารสำหรับนักพัฒนา
 - [docs/CONVENTIONS.md](docs/CONVENTIONS.md) — กติกาการเขียนโค้ด อ่านก่อนแก้
 - [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) — ปัญหาที่รู้แล้วและเหตุผลที่ตัดสินใจแบบนั้น
 - [docs/api_endpoints.csv](docs/api_endpoints.csv) — รายการ API ทั้งหมด
+- [docs/database/](docs/database/) — ฐานข้อมูลตั้งต้นทั้งก้อน (3 บริษัท, ไม่มี log) นำเข้าฐานว่างด้วย
+  `psql -d <ฐานใหม่> -f docs/database/plc_2026-12-21.sql` รหัสผ่านของบัญชีไม่อยู่ใน repo ขอจากผู้ดูแล
 - [docs/demo/](docs/demo/) — ข้อมูลตัวอย่าง (บริษัท "โรงงานตัวอย่าง") นำเข้าด้วย `psql` วิธีใช้อยู่หัวไฟล์
 - [docs/sales/](docs/sales/) — เอกสารเสนอขาย (PDF)
-- [tools/plc-simulator/](tools/plc-simulator/) — โปรแกรม GX Works3 (FX5U) จำลองค่าให้เครื่องตัวอย่าง (D10–D18, M0–M4)
+- [tools/plc-simulator/](tools/plc-simulator/) — โปรแกรม GX Works3 (FX5U) จำลองค่าให้เครื่องของแต่ละบริษัท
+  - `siam-precision-parts.gx3` — บจก. สยามพรีซิชั่นพาร์ท
+  - `thai-motor-assembly.gx3` — บจก. ไทยมอเตอร์แอสเซมบลี (D10–D18, M0–M4)
