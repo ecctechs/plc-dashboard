@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { mount } from "@vue/test-utils";
-import Login from "../../views/Login.vue";
+import Login, { parseQuickLogins } from "../../views/Login.vue";
 
 // ─── Mock ─────────────────────────────────────────────────────
 
@@ -520,5 +520,72 @@ describe("Login > incomplete server response regression", () => {
     wrapper.vm.password = "secret123";
     await wrapper.vm.onSubmit();
     expect(wrapper.vm.errorMessage).toBe("Invalid response from server");
+  });
+});
+
+// ═══════════════════════════════════════════════════════════
+// ปุ่มเข้าสู่ระบบด่วน (เฉพาะตอนพัฒนา)
+// ═══════════════════════════════════════════════════════════
+describe("Login > Quick sign-in", () => {
+  const accounts = [
+    { label: "บริษัท A", email: "a@a.example", password: "secret-a1" },
+    { label: "บริษัท B", email: "b@b.example", password: "secret-b2" },
+  ];
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("ไม่ตั้ง VITE_QUICK_LOGIN → ไม่มีปุ่ม", () => {
+    vi.stubEnv("VITE_QUICK_LOGIN", "");
+    const wrapper = mountLogin();
+    expect(wrapper.find(".quick-login").exists()).toBe(false);
+  });
+
+  it("ตั้งค่าไว้ → แสดงปุ่มตามจำนวนบัญชี พร้อมชื่อและอีเมล", () => {
+    vi.stubEnv("VITE_QUICK_LOGIN", JSON.stringify(accounts));
+    const wrapper = mountLogin();
+    const buttons = wrapper.findAll(".btn-quick");
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0].text()).toContain("บริษัท A");
+    expect(buttons[0].text()).toContain("a@a.example");
+  });
+
+  it("ไม่แสดงรหัสผ่านบนปุ่ม", () => {
+    vi.stubEnv("VITE_QUICK_LOGIN", JSON.stringify(accounts));
+    const wrapper = mountLogin();
+    expect(wrapper.find(".quick-login").text()).not.toContain("secret-a1");
+  });
+
+  it("กดปุ่ม → ส่ง login ด้วยอีเมลและรหัสผ่านของบัญชีนั้น", async () => {
+    vi.stubEnv("VITE_QUICK_LOGIN", JSON.stringify(accounts));
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ success: true, data: { token: "t", user: { id: 1 } } }),
+    });
+    const wrapper = mountLogin();
+    await wrapper.findAll(".btn-quick")[1].trigger("click");
+    await new Promise((r) => setTimeout(r, 0));
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const body = JSON.parse(mockFetch.mock.calls[0][1].body);
+    expect(body).toEqual({ email: "b@b.example", password: "secret-b2" });
+    expect(localStorage.getItem("token")).toBe("t");
+  });
+
+  it("parseQuickLogins: ค่าผิดรูปแบบหรือไม่ครบ → ข้ามไป", () => {
+    expect(parseQuickLogins("not json")).toEqual([]);
+    expect(parseQuickLogins('{"email":"x"}')).toEqual([]);
+    expect(parseQuickLogins('[{"email":"x@x.example"},{"email":"y@y.example","password":"p"}]'))
+      .toEqual([{ email: "y@y.example", password: "p" }]);
+  });
+});
+
+describe("Login > Quick sign-in prefill", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("มีปุ่มด่วน → ช่องอีเมล/รหัสผ่านว่าง", () => {
+    vi.stubEnv("VITE_QUICK_LOGIN", '[{"email":"a@a.example","password":"secret-a1"}]');
+    const wrapper = mountLogin();
+    expect(wrapper.vm.email).toBe("");
+    expect(wrapper.vm.password).toBe("");
   });
 });
