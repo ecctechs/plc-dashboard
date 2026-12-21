@@ -136,7 +136,7 @@
 </template>
 
 <script>
-import { BASE_API as API_BASE_URL, authH } from '../utils/api';
+import { BASE_API as API_BASE_URL, authH } from '../services/api';
 import { showAlert } from '../utils/swalHelper';
 import StatusLamp from '../components/interaction/StatusLamp.vue'
 import NumberDisplay from '../components/interaction/NumberDisplay.vue'

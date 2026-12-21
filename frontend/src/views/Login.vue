@@ -96,7 +96,7 @@
 
 <script>
 import { isValidEmail } from '../utils/validators';
-import { BASE_API } from '../utils/api';
+import { BASE_API } from '../services/api';
 
 // อ่านรายการบัญชีสำหรับปุ่มเข้าสู่ระบบด่วน — JSON array ของ { label, email, password }
 // ค่าผิดรูปแบบหรือไม่ได้ตั้ง = ไม่แสดงปุ่ม

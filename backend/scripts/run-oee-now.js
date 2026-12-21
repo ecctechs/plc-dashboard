@@ -1,5 +1,5 @@
-require('../config/config');
-const oeeService = require('../services/oee.service');
+require('../src/config/config');
+const oeeService = require('../src/services/oee.service');
 
 const date = process.argv[2] || new Date().toISOString().split('T')[0];
 const time = process.argv[3] || new Date().toTimeString().slice(0, 5);

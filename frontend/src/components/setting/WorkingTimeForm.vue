@@ -106,7 +106,7 @@
 </template>
 
 <script>
-import { BASE_API as API, authH } from '../../utils/api';
+import { BASE_API as API, authH } from '../../services/api';
 import Swal from "sweetalert2";
 
 

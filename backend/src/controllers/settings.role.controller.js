@@ -1,7 +1,7 @@
 'use strict';
 
 const service = require('../services/settings.role.service');
-const { invalidateRoleCache } = require('../middleware/permission.middleware');
+const { invalidateRoleCache } = require('../middlewares/permission.middleware');
 
 function getCompanyId(req, res) {
   const company_id = req.user.company_id;

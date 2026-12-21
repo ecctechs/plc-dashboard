@@ -6,6 +6,6 @@ app.use(express.json());
 app.use(cors());
 
 // route ทั้งหมด (และลำดับ middleware) อยู่ที่ routes/index.js
-require('../routes')(app);
+require('./routes')(app);
 
 module.exports = app;

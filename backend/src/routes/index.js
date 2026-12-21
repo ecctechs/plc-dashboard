@@ -2,9 +2,9 @@
 
 // ตาราง mount route ทั้งหมดของ API — ดูที่นี่ที่เดียวว่า URL ไหนไปไฟล์ไหน และต้องมีสิทธิ์อะไร
 // ลำดับมีผล: auth (public) → login + บริษัท → สิทธิ์แก้จากหน้า Setting → route แต่ละหน้า
-const authMiddleware = require('../middleware/auth.middleware');
-const tenantMiddleware = require('../middleware/tenant.middleware');
-const perm = require('../middleware/permission.middleware');
+const authMiddleware = require('../middlewares/auth.middleware');
+const tenantMiddleware = require('../middlewares/tenant.middleware');
+const perm = require('../middlewares/permission.middleware');
 const downtime = require('./downtime.route');
 
 module.exports = (app) => {

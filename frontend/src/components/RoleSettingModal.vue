@@ -260,7 +260,7 @@
 </template>
 
 <script>
-import { BASE_API, authH } from '../utils/api';
+import { BASE_API, authH } from '../services/api';
 // ส่วน Script โค้ดเดิม ไม่มีการเปลี่ยนแปลง
 import { showAlert, showConfirm } from '../utils/swalHelper';
 

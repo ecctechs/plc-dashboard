@@ -273,7 +273,7 @@
 </template>
 
 <script>
-import { BASE_API, authH } from '../utils/api';
+import { BASE_API, authH } from '../services/api';
 import { showAlert } from '../utils/swalHelper'
 import Chart from './Chart.vue'
 import AlarmHistoryChart from '../components/chart/AlarmHistoryChart.vue'

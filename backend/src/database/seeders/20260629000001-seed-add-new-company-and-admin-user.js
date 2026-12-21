@@ -1,6 +1,6 @@
 'use strict';
 const bcrypt = require('bcryptjs');
-const seedPassword = require('../config/seedPassword');
+const seedPassword = require('../../config/seedPassword');
 
 // =============================================================================
 // SEEDER: เพิ่ม Company ใหม่พร้อม Admin User

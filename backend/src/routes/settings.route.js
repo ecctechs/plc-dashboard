@@ -2,7 +2,7 @@
 
 const express = require('express');
 const router = express.Router();
-const authMiddleware = require('../middleware/auth.middleware');
+const authMiddleware = require('../middlewares/auth.middleware');
 const companyCtrl = require('../controllers/settings.company.controller');
 const roleCtrl = require('../controllers/settings.role.controller');
 const userCtrl = require('../controllers/settings.user.controller');
