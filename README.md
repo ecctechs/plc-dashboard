@@ -14,11 +14,23 @@
 - **ตั้งค่า** — อุปกรณ์, PLC address, ผลิตภัณฑ์, พนักงาน, ช่วงเวลาทำงาน และ PLC Debug
 - **จำลอง** — สุ่มค่าในหน้าเว็บเพื่อทดสอบหรือสาธิต โดยไม่ต้องต่อ PLC จริง
 
-| ควบคุม | OEE |
+## หน้าจอ
+
+รูปทั้งหมดแคปตอนต่อ PLC (จำลองผ่าน Modbus TCP) ขณะไลน์เดินงาน
+
+| เข้าสู่ระบบ | แดชบอร์ด — กราฟย้อนหลัง |
 | :---: | :---: |
-| ![หน้าควบคุม](docs/images/control.png) | ![หน้า OEE](docs/images/oee.png) |
-| **ประวัติแจ้งเตือน** | **ตั้งค่า** |
-| ![หน้าประวัติแจ้งเตือน](docs/images/alarm-history.png) | ![หน้าตั้งค่า](docs/images/setting.png) |
+| ![หน้าเข้าสู่ระบบ](docs/images/login.png) | ![กราฟย้อนหลังของการ์ด](docs/images/dashboard-chart.png) |
+| **OEE** | **OEE — เวลาและยอดผลิต** |
+| ![หน้า OEE](docs/images/oee.png) | ![รายละเอียด OEE](docs/images/oee-detail.png) |
+| **ประวัติแจ้งเตือน** | **ควบคุม** |
+| ![หน้าประวัติแจ้งเตือน](docs/images/alarm-history.png) | ![หน้าควบคุม](docs/images/control.png) |
+| **จำลอง** | **ตั้งค่า — ประเภทและห้อง** |
+| ![หน้าจำลอง](docs/images/demo.png) | ![ตั้งค่าประเภทอุปกรณ์และห้อง](docs/images/setting.png) |
+| **ตั้งค่า — ผลิตภัณฑ์** | **ตั้งค่า — อุปกรณ์** |
+| ![ตั้งค่าผลิตภัณฑ์](docs/images/setting-product.png) | ![ตั้งค่าอุปกรณ์](docs/images/setting-device.png) |
+| **ตั้งค่า — พนักงาน** | **ตั้งค่า — ช่วงเวลาทำงาน** |
+| ![ตั้งค่าพนักงาน](docs/images/setting-employee.png) | ![ตั้งค่าช่วงเวลาทำงาน](docs/images/setting-time.png) |
 
 ## เริ่มใช้งานบนเครื่อง
 
