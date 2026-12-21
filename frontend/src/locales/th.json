@@ -202,6 +202,7 @@
   "Passwords do not match": "รหัสผ่านไม่ตรงกัน",
   "Please select a role": "กรุณาเลือกบทบาท",
   "Please sign in to continue": "กรุณาเข้าสู่ระบบเพื่อดำเนินการต่อ",
+  "Quick sign-in (dev only)": "เข้าสู่ระบบด่วน (เฉพาะตอนพัฒนา)",
   "Actual": "จริง",
   "Target": "เป้า",
   "Above target": "เกินเป้า",
