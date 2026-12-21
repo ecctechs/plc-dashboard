@@ -120,7 +120,7 @@
 
 <script>
 import { getAlarmEmailError } from '../../utils/validators';
-import { BASE_API, authH } from '../../utils/api';
+import { BASE_API, authH } from '../../services/api';
 import AddressForm from "./AddressForm.vue";
 import DisplayNumber from "./DisplayNumber.vue";
 import DisplayLevel from "./DisplayLevel.vue";

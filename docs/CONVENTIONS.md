@@ -18,7 +18,7 @@ npm run dev:api      # backend only
 npm test             # Vitest unit tests (frontend/src/__tests__)
 npm run test:e2e     # Playwright (frontend/e2e/, API is mocked with page.route)
 ```
-Node >= 20.19 (see `.nvmrc`). Use **npm** only (no pnpm lock files).
+Node >= 20.19 (see `engines` in package.json). Use **npm** only (no pnpm lock files).
 
 ## Tabs (App.vue)
 | Tab key | View | Purpose |
@@ -37,9 +37,9 @@ Visible tabs: `super_admin` sees all; other roles use `permissions[tab] === true
 - App polls `GET /api/dashboard/cards` every 2 s **only when logged in**; a `401` logs the user out.
 
 ## API calls
-Always import from [frontend/src/utils/api.js](../frontend/src/utils/api.js) — do not redefine per file:
+Always import from [frontend/src/services/api.js](../frontend/src/services/api.js) — do not redefine per file:
 ```javascript
-import { BASE_API, authH } from '../utils/api';
+import { BASE_API, authH } from '../services/api';
 const res = await fetch(`${BASE_API}/api/rooms`, { headers: authH() });
 ```
 - `BASE_API` is empty in dev → requests go to `/api` and Vite proxies them to `http://localhost:3001` (override with `API_PROXY_TARGET`).

@@ -7,10 +7,10 @@ PLC Web Dashboard — monitoring / alarm / OEE สำหรับ PLC Mitsubishi
 - Poller PLC + cron jobs รันใน process เดียวกับ API (`backend/src/server.js`)
 
 ## เอกสาร
-- Conventions, คำสั่งรัน, tab, API helper: [docs/CONVENTIONS.md](docs/CONVENTIONS.md) — **อ่านก่อนแก้โค้ด**
-- Architecture / data flow: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- ปัญหาที่รู้แล้ว + decision log: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)
-- BUG ฝั่ง UI ที่ค้าง: [docs/deleted-bug-tests.md](docs/deleted-bug-tests.md)
+- Conventions, คำสั่งรัน, tab, API helper: [docs/CONVENTIONS.md](../docs/CONVENTIONS.md) — **อ่านก่อนแก้โค้ด**
+- Architecture / data flow: [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
+- ปัญหาที่รู้แล้ว + decision log: [docs/KNOWN_ISSUES.md](../docs/KNOWN_ISSUES.md)
+- BUG ฝั่ง UI ที่ค้าง: [docs/deleted-bug-tests.md](../docs/deleted-bug-tests.md)
 
 ## คำสั่งหลัก
 ```bash
@@ -21,15 +21,15 @@ npm run test:e2e   # Playwright (API mock)
 ```
 
 ## จุดที่ต้องระวังเป็นพิเศษ
-- `backend/plcPoller.js` — หัวใจระบบ: Modbus socket เดียว, polling, buffer → DB, นับยอดผลิต. แก้แล้วต้องคิดถึงตอน PLC offline/reconnect
+- `backend/src/plc/plcPoller.js` — หัวใจระบบ: Modbus socket เดียว, polling, buffer → DB, นับยอดผลิต. แก้แล้วต้องคิดถึงตอน PLC offline/reconnect
 - `POST /api/plc/write` สั่งเครื่องจักรจริง — ห้ามเปลี่ยนพฤติกรรมโดยไม่ยืนยันกับผู้ใช้
 - การ map PLC address → Modbus อยู่ที่ `parsePlcAddress` (M=8192, SM=20480, D=holding 0) — ดู KNOWN_ISSUES C2
-- ทุก query ข้อมูลต้องกรองด้วย `req.companyId` (multi-tenant) — ใช้ pattern `verify*Ownership` ใน `backend/services/deviceAlarm.service.js`
+- ทุก query ข้อมูลต้องกรองด้วย `req.companyId` (multi-tenant) — ใช้ pattern `verify*Ownership` ใน `backend/src/services/deviceAlarm.service.js`
 - Secret ต้องมาจาก env เท่านั้น ห้าม hardcode fallback
 
 ## Conventions สรุป
-- เรียก API ผ่าน `BASE_API` / `authH()` จาก `frontend/src/utils/api.js` เท่านั้น
+- เรียก API ผ่าน `BASE_API` / `authH()` จาก `frontend/src/services/api.js` เท่านั้น
 - ข้อความผ่าน `locale.t()` และเพิ่ม key ทั้ง `th.json` และ `en.json`
 - แจ้งผู้ใช้ด้วย `showAlert` / `showConfirm` (`frontend/src/utils/swalHelper.js`)
 - Comment ภาษาไทย, relative import, npm เท่านั้น
-- Backend: route → controller → service → repository; ทุก route mount ที่ `backend/routes/index.js`
+- Backend: route → controller → service → repository; ทุก route mount ที่ `backend/src/routes/index.js`

@@ -1,5 +1,5 @@
 /* ===== Import Shared Styles ===== */
-@import './assets/shared-styles.css';
+@import './shared-styles.css';
 
 /* ===== Table Styles - Minimalist Blue-White Theme ===== */
 /* Fixed layout prevents column width shifts on language/content change */

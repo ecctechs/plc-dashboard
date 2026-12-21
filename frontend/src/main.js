@@ -1,7 +1,7 @@
 import { createApp, computed } from "vue";
 import { createI18n } from "vue-i18n";
 import App from "./App.vue";
-import './style.css'
+import './assets/style.css'
 import VCalendar from "@peeraop21/v-calendar-buddhist";
 import "@peeraop21/v-calendar-buddhist/style.css";
 import th from "./locales/th.json";

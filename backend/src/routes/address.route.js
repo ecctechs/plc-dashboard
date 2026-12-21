@@ -6,7 +6,7 @@ const router = require('express').Router();
 const alarmCtrl = require('../controllers/deviceAlarm.controller');
 const numberCtrl = require('../controllers/deviceNumberConfig.controller');
 const levelCtrl = require('../controllers/deviceLevelConfig.controller');
-const perm = require('../middleware/permission.middleware');
+const perm = require('../middlewares/permission.middleware');
 
 // --- Alarm rule + ประวัติ alarm ---
 router.post('/addresses/:addressId/alarms',  alarmCtrl.create);

@@ -1,4 +1,4 @@
-const plcService = require('../plcPoller');
+const plcService = require('../plc/plcPoller');
 const writeLog = require('../services/plcWriteLog.service');
 
 // GET /api/plc/status

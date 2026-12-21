@@ -2,14 +2,14 @@
 
 const net = require('net');
 const Modbus = require('jsmodbus');
-const { DeviceAddress, DeviceNumberConfig, DeviceLog, Device, ProductLog } = require('./models');
-const { processAlarms } = require('./services/alarm.service');
-const service = require('./services/product.service');
-const repo = require('./repositories/product.repo');
-const { logEvent: logDowntimeEvent } = require('./services/downtimeLog.service');
-const { logEvent: logDowntimeEventProduct } = require('./services/downtimeProduct.service');
+const { DeviceAddress, DeviceNumberConfig, DeviceLog, Device, ProductLog } = require('../models');
+const { processAlarms } = require('../services/alarm.service');
+const service = require('../services/product.service');
+const repo = require('../repositories/product.repo');
+const { logEvent: logDowntimeEvent } = require('../services/downtimeLog.service');
+const { logEvent: logDowntimeEventProduct } = require('../services/downtimeProduct.service');
 
-// อ่านจาก .env (โหลดแล้วตอน require('./models')) ถ้าไม่ตั้งไว้ใช้ค่าเดิม
+// อ่านจาก .env (โหลดแล้วตอน require('../models')) ถ้าไม่ตั้งไว้ใช้ค่าเดิม
 const PLC_HOST = process.env.PLC_HOST || '192.168.3.250';
 const PLC_PORT = parseInt(process.env.PLC_PORT, 10) || 502;
 const OPERATION_INTERVAL_MS = 1000;
@@ -396,7 +396,7 @@ async function runOperationTime() {
     operationRunning = false;
   }
 }
-const { Product } = require('./models');
+const { Product } = require('../models');
 
 async function getOpertionTime() {
   try {

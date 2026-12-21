@@ -1,5 +1,5 @@
 const repo = require('../repositories/device.repo');
-const { reloadPolling } = require('../plcPoller');
+const { reloadPolling } = require('../plc/plcPoller');
 const { DeviceAddress, DeviceLog } = require('../models');
 const { Op } = require('sequelize');
 const repoLevel = require('../repositories/deviceLevelConfig.repo');

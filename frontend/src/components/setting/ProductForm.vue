@@ -53,7 +53,7 @@
 </template>
 
 <script>
-import { BASE_API, authH } from '../../utils/api';
+import { BASE_API, authH } from '../../services/api';
 import { showAlert } from "../../utils/swalHelper";
 
 
