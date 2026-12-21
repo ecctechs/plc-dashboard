@@ -84,7 +84,7 @@
 
 | Category | Technology |
 | :--- | :--- |
-| **Frontend** | Vue 3 (Composition API), Vite |
+| **Frontend** | Vue 3 (Options API), Vite |
 | **Styling** | Bootstrap 5 (Modern Industrial Theme) |
 | **UI Framework** | Font Awesome 6, SweetAlert2 |
 | **Charts** | Chart.js, ApexCharts, Canvas-gauges |
@@ -99,3 +99,42 @@
 
 ---
 *Developed for Industrial Automation and Smart Factory Solutions.*
+
+---
+
+## 🧑‍💻 Development
+
+โปรเจคนี้รวม frontend (`frontend/`) และ backend (`backend/`) ไว้ใน repo เดียว — root มีแค่ `package.json` ที่สั่งรันทั้งสองส่วน ใช้ **npm** และ **Node 20.19 ขึ้นไป** (`.nvmrc`)
+
+```
+plc-front/
+├─ package.json        ← สั่งรัน frontend + backend พร้อมกัน (npm install / dev / test / build)
+├─ docs/               ← เอกสาร, api_endpoints.csv (URL → ไฟล์ route → หน้าเว็บที่เรียก)
+├─ frontend/           ← Vue 3 + Vite
+│  ├─ src/             ← App.vue, views/, components/, utils/, locales/, __tests__/
+│  ├─ e2e/             ← Playwright
+│  └─ .env.development / .env.production   ← VITE_API_BASE_URL
+└─ backend/            ← Express + Sequelize (port 3001)
+   ├─ src/server.js    ← start API + PLC poller + cron
+   ├─ routes/index.js  ← ตาราง URL ทั้งหมด → routes/*.route.js → controllers → services → repositories
+   ├─ plcPoller.js     ← อ่าน PLC ผ่าน Modbus TCP
+   └─ models/ migrations/ seeders/ jobs/ middleware/ config/ scripts/
+```
+
+1. ติดตั้ง PostgreSQL และเปิดให้ทำงานที่ `127.0.0.1`
+2. `npm install` — ติดตั้ง dependencies ของทั้ง frontend และ backend
+3. `npm run dev:setup` — สร้าง `backend/.env.development` จาก `.env.example` (ถ้ายังไม่มี), ตรวจการเชื่อมต่อ DB แล้ว migrate
+4. `npm run seed:dev` — ใส่ข้อมูลเริ่มต้น (เฉพาะ DB ใหม่)
+5. `npm run dev` — start backend (port 3001) แล้วตามด้วย Vite (port 5173)
+
+| คำสั่ง | ทำอะไร |
+| :--- | :--- |
+| `npm run dev` | backend + frontend (frontend รอ backend พร้อมก่อน) |
+| `npm run dev:web` | frontend อย่างเดียว |
+| `npm run dev:api` | backend อย่างเดียว |
+| `npm run dev:setup` | ตรวจ env + DB แล้ว migrate |
+| `npm test` / `npm run test:e2e` | unit test / e2e |
+| `npm run build` | build หน้าเว็บ → `frontend/dist` |
+
+ตอน dev หน้าเว็บเรียก `/api/...` ผ่าน Vite proxy ไปที่ `http://localhost:3001` (เปลี่ยนได้ด้วย env `API_PROXY_TARGET`)
+ส่วน production ใช้ `VITE_API_BASE_URL` ใน `frontend/.env.production`
